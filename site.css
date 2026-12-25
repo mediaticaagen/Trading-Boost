@@ -268,3 +268,76 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
 @media(max-width:900px){#app>.page-brand-art{opacity:.18}}
 @media(max-width:650px){#app>.tb-hero-candles{left:-22%;right:auto;top:45vh;width:135vw;opacity:.1}#app>.tb-hero-candles .tb-hero-candles__chart{height:190px}}
 @media(max-width:500px){#app>.page-brand-art{opacity:.16}}
+
+/* Compact phone copy, navigation drawer and footer. */
+.tb-footer{padding:38px 24px 24px;min-height:0;font-family:inherit}
+.tb-footer .tb-footer-brand{width:190px}
+.tb-footer .tb-footer-tagline{font-size:12px;line-height:1.6;margin:15px auto 18px}
+.tb-footer-socials{gap:12px;margin-bottom:24px}
+.tb-footer-socials>a,.tb-footer-email{width:40px;height:40px}
+.tb-footer-socials svg{width:18px;height:18px}
+.tb-footer .tb-footer-disclaimer{max-width:760px;font-size:11px;line-height:1.8;color:#a9b8cf;text-wrap:pretty}
+.tb-footer .tb-footer-copyright{font-size:10px;line-height:1.6;margin:18px auto 0}
+@media(max-width:900px){
+ .mobile-panel.open{padding:6px 16px 14px;max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain}
+ .mobile-panel nav a{font-size:14px;line-height:1.4;padding:11px 0;min-height:42px}
+ .mobile-actions{gap:10px;margin-top:8px;padding-top:14px}
+ .mobile-actions .pill{font-size:13px;line-height:1.4;min-height:42px;padding:11px 16px}
+}
+@media(max-width:650px){
+ .hero .content>p{font-size:12.5px;line-height:1.8;max-width:330px;letter-spacing:0;margin-inline:auto}
+ .tb-footer{padding:30px 20px 20px;min-height:0}
+ .tb-footer .tb-footer-brand{width:170px;max-width:100%}
+ .tb-footer .tb-footer-tagline{font-size:11px;margin:12px auto 16px}
+ .tb-footer-socials{gap:10px;margin-bottom:22px}
+ .tb-footer-socials>a,.tb-footer-email{width:36px;height:36px}
+ .tb-footer-socials svg{width:17px;height:17px}
+ .tb-footer .tb-footer-disclaimer{font-size:10.5px;line-height:1.75;max-width:340px}
+ .tb-footer .tb-footer-copyright{font-size:9px;margin-top:16px}
+}
+
+/* Shared scrolling scene settles beneath the footer content. */
+.page-background-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;isolation:isolate;clip-path:none;-webkit-clip-path:none}
+.page-background-scene>.page-brand-art{position:absolute;z-index:1;left:0;right:auto;top:0;width:min(54vw,690px);max-width:none;aspect-ratio:1;opacity:var(--scene-art-opacity,.28);mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;transform:translate3d(var(--scene-x,76vw),var(--scene-y,52vh),0) translate(-50%,-50%) perspective(1000px) rotateY(var(--scene-tilt,0deg)) rotateZ(var(--scene-turn,-4deg)) scale(var(--scene-scale,1));transform-origin:center;will-change:transform}
+.page-background-scene>.page-brand-art img{display:block;width:100%;height:100%;object-fit:contain;filter:none;animation:tb-logo-hover 5.5s ease-in-out infinite}
+.page-background-scene>.tb-hero-candles{position:absolute;z-index:0;left:-5vw;right:auto;top:calc(var(--scene-y,52vh) - 150px);bottom:auto;width:110vw;max-width:none;min-width:0;padding:30px 0;margin:0;opacity:.16;color:#3781fc}
+.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{width:100%;height:300px}
+@keyframes tb-logo-hover{0%,100%{transform:translate3d(0,0,0) rotateZ(0)}50%{transform:translate3d(0,-8px,0) rotateZ(.65deg)}}
+@media(max-width:900px){.page-background-scene>.page-brand-art{width:min(76vw,570px);opacity:var(--scene-art-opacity,.2)}}
+@media(max-width:650px){.page-background-scene>.page-brand-art{width:min(116vw,480px);opacity:var(--scene-art-opacity,.18)}.page-background-scene>.tb-hero-candles{left:-12vw;width:124vw;top:calc(var(--scene-y,52vh) - 110px);opacity:.12}.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:220px}}
+@media(prefers-reduced-motion:reduce){.page-background-scene>.page-brand-art{will-change:auto;transform:translate3d(var(--scene-x,76vw),var(--scene-y,52vh),0) translate(-50%,-50%)!important}.page-background-scene>.page-brand-art img{animation:none!important;transform:none!important}}
+
+/* Stop the extra bobbing once the logo settles behind the footer. */
+.page-background-scene.is-footer-docked>.page-brand-art img{animation-play-state:paused}
+
+/* Approved background sample: lower-left, hero-only candles. */
+.page-background-scene>.tb-hero-candles{left:2vw;right:auto;top:auto;bottom:44px;width:56vw;height:220px;padding:24px 0;display:flex;align-items:flex-end}
+.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:140px;gap:8px}
+.page-background-scene>.tb-hero-candles.is-hidden .tb-hero-candles__candle{animation-play-state:paused}
+@media(max-width:650px){.page-background-scene>.tb-hero-candles{left:3vw;right:auto;top:auto;bottom:28px;width:42vw;height:190px;padding:20px 0}.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:120px;gap:3px}}
+
+/* Phone background composition: contained logo and smaller lower-left candles. */
+@media(max-width:650px){
+ .page-background-scene>.page-brand-art{width:min(84vw,360px);opacity:var(--scene-art-opacity,.14)}
+ .page-background-scene>.page-brand-art img{animation-name:tb-logo-hover-phone}
+ .page-background-scene>.tb-hero-candles{left:4vw;right:auto;top:auto;bottom:calc(36px + env(safe-area-inset-bottom,0px));width:68vw;max-width:260px;height:190px;padding:20px 0;opacity:.14}
+ .page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:120px;gap:3px}
+}
+@keyframes tb-logo-hover-phone{0%,100%{transform:translate3d(0,0,0) rotateZ(0)}50%{transform:translate3d(0,-4px,0) rotateZ(.35deg)}}
+
+@media(max-width:650px) and (max-height:650px){.page-background-scene>.tb-hero-candles{bottom:calc(24px + env(safe-area-inset-bottom,0px));height:150px;padding:16px 0}.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:96px}}
+
+/* Bring phone candles closer beneath the logo without reducing their size. */
+@media(max-width:650px) and (min-height:651px){
+ .page-background-scene>.tb-hero-candles{bottom:calc(clamp(36px,calc(50svh - 214px - min(30vw,129px)),120px) + env(safe-area-inset-bottom,0px))}
+}
+
+/* Align phone candles with the hero buttons instead of the screen bottom. */
+@media(max-width:650px){
+ .page-background-scene>.tb-hero-candles{top:var(--phone-candles-top,40vh);bottom:auto;height:190px;padding:20px 0}
+ .page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:120px;gap:3px}
+}
+
+/* Same hero exit motion on phones and desktop: shrink and fade in place. */
+.page-background-scene>.tb-hero-candles{transform:scale(var(--hero-candles-scale,1));transform-origin:left center}
+@media(prefers-reduced-motion:reduce){.page-background-scene>.tb-hero-candles{transform:none!important}}

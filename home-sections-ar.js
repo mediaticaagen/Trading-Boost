@@ -50,7 +50,7 @@ window.TB_TRANSLATE_HOME_SECTION = root => {
     'Performance Overview':'نظرة على الأداء', 'Reported pips':'النقاط المعلنة',
     'Total signals':'إجمالي الإشارات', 'Positive Signals':'الإشارات الإيجابية',
     'Losing Signals':'الإشارات الخاسرة', 'Cumulative signal pips':'النقاط التراكمية للإشارات',
-    'View Original Report ↗':'عرض التقرير الأصلي ↗', 'Monthly Results':'النتائج الشهرية', 'Pips':'نقاط',
+    'View Original Report ↗':'عرض التقرير الأصلي ↗', 'View Original Report':'عرض التقرير الأصلي', 'Monthly Results':'النتائج الشهرية', 'Pips':'نقاط',
     'March':'مارس', 'April':'أبريل', 'July':'يوليو', 'August':'أغسطس',
     'October':'أكتوبر', 'November':'نوفمبر', 'December':'ديسمبر', 'Start':'البداية',
     'Reported signal results are not independently verified account returns. April, October and November totals require reconciliation. Past performance does not guarantee future results.':'نتائج الإشارات المعلنة ليست عوائد حسابات تم التحقق منها بشكل مستقل. تحتاج إجماليات أبريل وأكتوبر ونوفمبر إلى مطابقة. الأداء السابق لا يضمن النتائج المستقبلية.',

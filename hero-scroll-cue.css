@@ -5,20 +5,25 @@
 .tb-scroll-cue {
   position: relative;
   display: block;
-  width: 48px;
-  height: 64px;
+  width: 42px;
+  height: 80px;
+  box-sizing: border-box;
+  overflow: hidden;
   margin: 30px auto 0;
   padding: 0;
-  border: 0;
-  border-radius: 16px;
-  background: transparent;
+  border: 1px solid rgba(150, 180, 222, .22);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #0a1729, #07101d);
+  box-shadow: inset 0 1px 0 rgba(225, 239, 255, .025);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   text-decoration: none;
   -webkit-tap-highlight-color: transparent;
 }
 
 .tb-scroll-cue__chart {
   position: absolute;
-  top: 50%;
+  top: calc(50% + 5px);
   left: 50%;
   display: flex;
   align-items: center;
@@ -27,7 +32,7 @@
   width: 44px;
   height: 96px;
   direction: ltr;
-  transform: translate(-50%, -50%) scale(.5);
+  transform: translate(-50%, -50%) scale(.42);
   pointer-events: none;
 }
 
@@ -77,11 +82,17 @@
   outline-offset: 4px;
 }
 
+.tb-scroll-cue:hover {
+  border-color: rgba(167, 201, 244, .36);
+  background: linear-gradient(180deg, #0f2139, #0a1729);
+}
+
 @media (max-width: 650px) {
   .tb-scroll-cue { margin-top: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tb-scroll-cue__chart { top: 50%; }
   .tb-scroll-cue__candle { animation: none; transform: none; }
 }
 
