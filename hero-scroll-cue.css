@@ -1,0 +1,87 @@
+/* From Uiverse.io by rushiraj_9882 - https://uiverse.io/rushiraj_9882/cowardly-earwig-51
+   MIT License, Copyright (c) rushiraj_9882 (Rushiraj Sonawane) */
+
+/* The original 96px candles are scaled to fit a compact hero scroll cue. */
+.tb-scroll-cue {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 64px;
+  margin: 30px auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tb-scroll-cue__chart {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 44px;
+  height: 96px;
+  direction: ltr;
+  transform: translate(-50%, -50%) scale(.5);
+  pointer-events: none;
+}
+
+.tb-scroll-cue__candle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 0 0 12px;
+  color: #29415f;
+  animation: tb-scroll-candle-bounce 1s ease-in-out .1s infinite;
+}
+
+.tb-scroll-cue__candle:nth-child(2) {
+  color: #20334c;
+  animation-delay: .2s;
+}
+
+.tb-scroll-cue__wick {
+  display: block;
+  width: 4px;
+  height: 24px;
+  background: currentColor;
+}
+
+.tb-scroll-cue__body {
+  display: block;
+  width: 12px;
+  height: 48px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+/* Tailwind's bounce keyframes, renamed to avoid existing animation names. */
+@keyframes tb-scroll-candle-bounce {
+  0%, 100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(.8, 0, 1, 1);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, .2, 1);
+  }
+}
+
+.tb-scroll-cue:focus-visible {
+  outline: 2px solid #a7c9ff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 650px) {
+  .tb-scroll-cue { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-scroll-cue__candle { animation: none; transform: none; }
+}
+

@@ -9,7 +9,13 @@ The included server is only a local preview tool; it is not an application backe
 
 ## Publish
 
-Upload index.html, config.js, faq-data.js, locales.js, app.js, all CSS files and the assets folder to a static host. No build is required. On GitHub Pages, place those files at the publishing folder's root; hash-based routes work on project sites without rewrite rules. Do not upload only index.html. You can omit server.mjs, package.json, Start-Website.cmd and this README from production.
+Upload index.html, config.js, faq-data.js, locales.js, home-sections-ar.js, home-sections.js, app.js, all CSS files and the assets folder to a static host. No build is required. On GitHub Pages, place those files at the publishing folder's root; hash-based routes work on project sites without rewrite rules. Do not upload only index.html. You can omit server.mjs, package.json, Start-Website.cmd and this README from production.
+
+## Updated homepage sections
+
+The content between the hero and FAQ now follows the owner's four supplied HTML files: Beyond The Charts, A Different Standard, Performance Beyond Promises, and Loved by Our Traders. Their original chart, phone, monthly report and feedback interactions are adapted into isolated native web components in home-sections.js. The colors and fonts inherit the existing website theme. home-sections-ar.js translates these components when Arabic is selected. Component timers, observers and document listeners are cleaned up when navigating or switching language.
+
+The seven original monthly report images are extracted from the supplied HTML into assets/reports/. Keep that folder when publishing. Report numbers and reconciliation notes are retained from the provided source. The trading account guide remains on the Start Trading page.
 
 This package has NOT replaced the existing live website. No repository or hosting account was provided.
 
@@ -17,17 +23,17 @@ This package has NOT replaced the existing live website. No repository or hostin
 
 Edit config.js:
 - Put a transparent light SVG logo in assets/, then set `logo: 'assets/your-logo.svg'`.
-- Replace `email: null` with your actual email address. Until then the email icon is inactive and marked Soon.
+- Replace `email: null` with your actual email address. Until then the email icon remains inactive.
 
 ## Add the three videos
 
-The actual videos were not provided, so their slots explain that tutorials are being prepared. No broken video requests or fake player controls are shown.
+All three MP4 tutorials from your latest ZIP are included in assets/videos/ and connected in config.js. Their exact filenames are preserved.
 
 1. Copy NEW CRM SIGN UP.mp4 into assets/videos/; set the FIRST videos entry's src to 'assets/videos/NEW CRM SIGN UP.mp4'.
 2. Copy Deposit New CRM.mp4 there; set the SECOND src to 'assets/videos/Deposit New CRM.mp4'.
 3. Copy Withdraw New CRM.mp4 there; set the THIRD src to 'assets/videos/Withdraw New CRM.mp4'.
 
-Optional poster and captions values accept relative image and WebVTT file paths. Videos are created only after a user clicks play, with preload=none, native controls and playsinline. Playing one pauses others. Use fast-start MP4 encoding and a suitable bitrate to keep CRM interface text legible. Video playback cannot be verified until actual assets are added.
+Optional poster and captions values accept relative image and WebVTT file paths. Videos are created only after a user clicks play, with preload=none, native controls and playsinline. Playing one pauses others. Use fast-start MP4 encoding and a suitable bitrate to keep CRM interface text legible. The three supplied video files are included unchanged. Verify playback on your final hosting URL after deployment.
 
 ## Contact behavior
 
@@ -109,3 +115,17 @@ The scrolled header is dark navy again. Previous logo width changes were limited
 
 ## Floating brand symbol
 The supplied favicon SVG contains both a symbol and leftover BOOST lettering. The production assets/trading-boost-icon.svg retains only the owner's symbol group, preserving its original blue gradients and cropping transparent padding. It now replaces the previous spheres as subtle floating artwork behind the hero and footer. Decorative layers are pointer-events:none and aria-hidden, with reduced-motion support and bounded phone positioning. The favicon uses the same isolated symbol. Upload app.js, site.css, assets/trading-boost-icon.svg and assets/favicon.svg. Existing small header/footer wordmark sizes remain unchanged.
+
+## Persistent floating icon — latest correction
+Removed the independent icon inside the footer and hero. One viewport-fixed decorative brand symbol now remains visible behind the page while scrolling and drifts/scales with scroll progress, inspired by the reference website. It uses the existing assets/trading-boost-icon.svg. There is no duplicate footer artwork. Phone navbar wordmark increased slightly to 135px (125px on narrow phones). Reduced motion keeps the background icon static. Upload app.js and site.css; the existing icon asset is unchanged.
+
+## Latest button refinements
+The mobile language toggle is larger (14px text and 42px minimum height; 13px on narrow phones). Both hero CTAs have identical widths and minimum heights (220px desktop; 210px typical phones). Previously white secondary actions now use dark navy glass matching the trader-support badge, with near-white text and fine blue-gray border. Blue primary gradients remain unchanged.
+
+## Latest logo/email/video changes
+Header/footer logo now uses assets/trading-boost-logo-blue.svg. Email icon remains inactive until an address is supplied, but no Soon text is rendered below it. Video previews and playback are bounded by the same explicit 16:9 frame at every breakpoint. Upload app.js, config.js, site.css and the blue-and-white SVG asset.
+
+## Recent visual updates
+
+The metallic PNG floats in the page background. The blue candle animation sits behind it and stays visible while scrolling. A thin blue line separates the footer. The compact green/red bouncing candle cue below the hero statistics links to the next section; its styles are in hero-scroll-cue.css. Keep this stylesheet alongside the other CSS files. The original Uiverse credits remain in the source.
+

@@ -253,3 +253,18 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
 /* Viewport-fixed candle artwork persists throughout scrolling and route changes. */
 #app>.tb-hero-candles{position:fixed;z-index:-1;left:-3%;right:auto;top:44vh;bottom:auto;width:min(76vw,780px);margin:0;pointer-events:none}
 @media(max-width:650px){#app>.tb-hero-candles{left:-15%;right:auto;top:49vh;width:110%}}
+
+/* Lightweight original SVG trial: preserve floating motion without bitmap lighting. */
+.page-brand-art img{filter:none}
+
+
+/* Metallic floating mark above a continuous left-anchored candle background. */
+#app>.tb-hero-candles{z-index:-2;left:-3%;right:auto;top:42vh;width:min(94vw,1280px);opacity:.13}
+#app>.tb-hero-candles .tb-hero-candles__chart{height:250px}
+#app>.page-brand-art{z-index:-1;opacity:.28;mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none}
+#app>.page-brand-art img{filter:none}
+/* Edge-to-edge blue hairline separates the footer from the closing section. */
+.tb-footer::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent 0%,rgba(55,129,252,.18) 15%,rgba(126,177,255,.65) 50%,rgba(55,129,252,.18) 85%,transparent 100%);box-shadow:0 0 16px rgba(55,129,252,.24);pointer-events:none;z-index:2}
+@media(max-width:900px){#app>.page-brand-art{opacity:.18}}
+@media(max-width:650px){#app>.tb-hero-candles{left:-22%;right:auto;top:45vh;width:135vw;opacity:.1}#app>.tb-hero-candles .tb-hero-candles__chart{height:190px}}
+@media(max-width:500px){#app>.page-brand-art{opacity:.16}}
