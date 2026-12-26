@@ -2,6 +2,17 @@
 window.TB_TRANSLATE_HOME_SECTION = root => {
   if (document.documentElement.lang !== 'ar') return () => {};
   const copy = {
+    "HOW WE HELP":"كيف نساعدك",
+    "Beyond the Charts.":"ما وراء الرسوم البيانية.",
+    "Combining knowledge, analysis, and guidance at every stage of your trading journey.":"نجمع بين المعرفة والتحليل والتوجيه في كل مرحلة من رحلتك في التداول.",
+    "Build a strong foundation in gold trading through practical strategies and structured learning.":"ابنِ أساساً قوياً في تداول الذهب من خلال استراتيجيات عملية وتعلّم منظّم.",
+    "Market Analysis":"تحليل السوق",
+    "Understand gold price movements through technical and fundamental analysis.":"افهم تحركات أسعار الذهب من خلال التحليل الفني والأساسي.",
+    "Daily Trading Signals":"إشارات تداول يومية",
+    "Receive clear trading opportunities with entry points, take-profit levels, and stop-loss guidance.":"احصل على فرص تداول واضحة تتضمن نقاط الدخول ومستويات جني الأرباح وإرشادات وقف الخسارة.",
+    "Learn how to manage exposure, protect your capital, and develop trading discipline.":"تعلّم كيفية إدارة التعرّض للمخاطر وحماية رأس مالك وتطوير الانضباط في التداول.",
+    "Ongoing Support":"دعم مستمر",
+    "Get 24/7 support and expert guidance to help you navigate the gold market with confidence.":"احصل على دعم على مدار الساعة وتوجيه من الخبراء لمساعدتك على التعامل مع سوق الذهب بثقة.",
     'Beyond':'ما وراء', 'The Charts.':'الرسوم البيانية.',
     'Education, market insights, structured signals, and continuous support — designed around your trading journey.':'تعليم ورؤى للسوق وإشارات منظمة ودعم مستمر — بما يناسب رحلتك في التداول.',
     'Trading Education':'تعليم التداول',
@@ -95,7 +106,7 @@ window.TB_TRANSLATE_HOME_SECTION = root => {
     root.querySelectorAll('[aria-label],[title]').forEach(el=>['aria-label','title'].forEach(attr=>{const old=el.getAttribute(attr);if(old){const next=translate(old);if(next!==old)el.setAttribute(attr,next)}}));
   };
   root.host.setAttribute('lang','ar');
-  const style=document.createElement('style');style.textContent=':host{direction:ltr;font-family:Tahoma,Arial,sans-serif}header,.heading,.service,.features .card{direction:rtl;text-align:right}.tb-section-title{letter-spacing:0;line-height:1.5}.cards,.scene,.visual,.dashboard,.row{direction:ltr}.cards .card h3,.cards .card p,.person,.chat{direction:rtl}.arrow{margin-left:0;margin-inline-start:auto}';root.append(style);
+  const style=document.createElement('style');style.textContent=':host{direction:ltr;font-family:Cairo,sans-serif}header,.heading,.service,.features .card{direction:rtl;text-align:right}.tb-section-title{letter-spacing:0;line-height:1.5}.cards,.scene,.visual,.dashboard,.row{direction:ltr}.cards .card h3,.cards .card p,.person,.chat{direction:rtl}.arrow{margin-left:0;margin-inline-start:auto}';root.append(style);
   update();
   const observer=new MutationObserver(update);observer.observe(root,{childList:true,characterData:true,subtree:true});
   return ()=>observer.disconnect();
