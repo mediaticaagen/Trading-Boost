@@ -70,7 +70,9 @@ const templates=[
       " @media(max-width:650px){header.tb-section-intro{margin-bottom:32px}header.tb-section-intro .tb-section-eyebrow{font-size:10px;padding:7px 16px;margin-bottom:18px}header.tb-section",
       "-intro .tb-section-title{font-size:28px}header.tb-section-intro p{font-size:14px;max-width:34ch}.service h2{font-size:20px;line-height:1.4}}\n \nheader{text-align:start}header p{marg",
       "in-inline:0}.visual{top:120px}.service p{max-width:100%}.layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}#end{display:none}#services>.service:last-child{margin-bottom",
-      ":0;padding-bottom:0}.tb-section-main{padding-bottom:70px}@media(max-width:650px){.layout{grid-template-columns:minmax(0,1fr)}.visual{top:0}.tb-section-main{padding-bottom:46px}}"
+      ":0;padding-bottom:0}.tb-section-main{padding-bottom:70px}@media(max-width:650px){.layout{grid-template-columns:minmax(0,1fr)}.visual{top:0}.tb-section-main{padding-bottom:46px}}\n/*",
+      " On phones, show the signal/chart illustration after the five help steps. */\n@media(max-width:650px){.layout>.timeline{grid-row:1}.layout>.visual{grid-row:2;margin-top:32px;margin-",
+      "bottom:0}}\n"
     ].join('')
   },
   {
@@ -257,7 +259,13 @@ const templates=[
       ":#d7e4f6}.bubble.sent{background:#194e8e}.more{background:linear-gradient(120deg,#3781fc,#1951fc);border-color:rgba(128,179,255,.5);color:#fff}.more:hover{background:linear-gradien",
       "t(120deg,#4b91ff,#2963ff)}\n.card{background:linear-gradient(145deg,#0b1c35,#061121);border-color:rgba(167,217,255,.2)}.card.active,.phone .card.active{background:linear-gradient(13",
       "5deg,#103163,#061121);border-color:rgba(55,129,252,.65)}.avatar{background:linear-gradient(120deg,var(--blue,#3781fc),#1951fc);border-color:rgba(55,129,252,.5)}.stars{color:var(--b",
-      "lue,#3781fc)}.bubble{background:#10243e;border:1px solid rgba(55,129,252,.12)}.bubble.sent{background:rgba(55,129,252,.22);border-color:rgba(55,129,252,.3)}"
+      "lue,#3781fc)}.bubble{background:#10243e;border:1px solid rgba(55,129,252,.12)}.bubble.sent{background:rgba(55,129,252,.22);border-color:rgba(55,129,252,.3)}\n/* Eight-item feedback ",
+      "entrance: 100ms steps, only when each card scrolls into view. */\n.tb-feedback-entrance .card{--tb-feedback-rest-opacity:1}\n.tb-feedback-entrance .card.inactive{--tb-feedback-rest-o",
+      "pacity:.6}\n.tb-feedback-entrance .phone .card.inactive{--tb-feedback-rest-opacity:.57}\n.tb-feedback-entrance .card.tb-feedback-pending{opacity:0;visibility:hidden;transform:transla",
+      "teY(24px);pointer-events:none}\n.tb-feedback-entrance .card.tb-feedback-entering{\n animation:tb-feedback-list-in .6s cubic-bezier(.2,.75,.25,1) var(--tb-feedback-delay,0ms) both;\n p",
+      "ointer-events:none;\n}\n.tb-feedback-entrance .extra{animation:none}\n@keyframes tb-feedback-list-in{\n from{opacity:0;transform:translateY(24px)}\n to{opacity:var(--tb-feedback-rest-op",
+      "acity,1);transform:translateY(0)}\n}\n@media(prefers-reduced-motion:reduce){\n .tb-feedback-entrance .card.tb-feedback-pending,.tb-feedback-entrance .card.tb-feedback-entering{\n  opac",
+      "ity:var(--tb-feedback-rest-opacity,1);visibility:visible;transform:none;animation:none;pointer-events:auto;\n }\n}\n"
     ].join('')
   }
 ];
@@ -317,6 +325,36 @@ document.getElementById('dm').onclick=()=>expand(true);document.getElementById('
 document.addEventListener('visibilitychange',()=>{schedule('d');schedule('p')});
 if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;schedule('d');schedule('p')}).observe(document.getElementById('app'));
 [...ds,...ps].forEach(c=>{c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}})});draw(ds,da);draw(ps,pa);schedule('d');schedule('p');
+})();
+
+
+// Run after the existing eight feedback cards are created in each responsive layout.
+(() => {
+ const cards=[...ds,...ps],reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches||!('IntersectionObserver' in window))return;
+ document.getElementById('app').classList.add('tb-feedback-entrance');
+ const finish=card=>{
+  card.classList.remove('tb-feedback-pending','tb-feedback-entering');
+  card.inert=false;card.dataset.feedbackEntered='true';
+ };
+ const entrance=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const card=entry.target;entrance.unobserve(card);
+   card.classList.remove('tb-feedback-pending');
+   card.classList.add('tb-feedback-entering');
+  }
+ },{threshold:.12,rootMargin:'0px 0px -16px 0px'});
+ cards.forEach(card=>{
+  card.style.setProperty('--tb-feedback-delay',Number(card.dataset.i)*100+'ms');
+  card.classList.add('tb-feedback-pending');card.inert=true;
+  const done=event=>{if(event.target===card&&event.animationName==='tb-feedback-list-in')finish(card)};
+  card.addEventListener('animationend',done);card.addEventListener('animationcancel',done);
+  entrance.observe(card);
+ });
+ reduced.addEventListener('change',event=>{
+  if(event.matches){entrance.disconnect();cards.forEach(finish);}
+ });
 })();
 
 }];
