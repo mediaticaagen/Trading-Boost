@@ -18,7 +18,18 @@ function header(){const t=c();const nav=t.nav.map((n,i)=>`<a href="${['#/','#aca
 function footer(){const t=c();return `<footer class="tb-footer"><div class="tb-footer-content"><a class="tb-footer-brand" href="#/">${brand()}</a><p class="tb-footer-tagline">${t.tagline}</p><nav class="tb-footer-socials" aria-label="${lang==='ar'?'التواصل الاجتماعي':'Social and contact links'}"><a href="${wa()}" aria-label="WhatsApp" title="WhatsApp">${icon('whatsapp')}</a><a href="${esc(cfg.instagram)}" aria-label="Instagram" title="Instagram">${icon('instagram')}</a><a href="${esc(cfg.facebook)}" aria-label="Facebook" title="Facebook">${icon('facebook')}</a>${cfg.email?`<a href="mailto:${esc(cfg.email)}" aria-label="Email">${icon('mail')}</a>`:`<span class="tb-footer-email" role="img" aria-label="${lang==='ar'?'البريد الإلكتروني قريباً':'Email coming soon'}" title="${t.soon}">${icon('mail')}</span>`}</nav><p class="tb-footer-disclaimer"><strong class="tb-footer-risk-label">${t.riskLabel}</strong> ${t.risk}</p><p class="tb-footer-copyright">© ${new Date().getFullYear()} ${t.rights}</p></div></footer>`;}
 /* From Uiverse.io by bilal_9731 - https://uiverse.io/bilal_9731/new-moose-50
    MIT License, Copyright (c) bilal_9731 (Bilal Bostan) */
-function heroCandles(){return '<div class="tb-hero-candles" aria-hidden="true"><div class="tb-hero-candles__chart">'+Array.from({length:18},()=>'<div class="tb-hero-candles__candle"></div>').join('')+'</div></div>';}
+function heroCandleCount(){return 20;}
+function heroCandleBars(){
+ const points=[[7.1,18.93,0,31.95],[26.04,2.37,19.41,14.91],[28.64,4.5,16.92,21.66],[31.42,3.43,19.76,27.93],[31.42,15.44,27.43,28.07],[46.54,.28,43.43,24.38],[35.86,8.7,29.7,24.5],[11.67,24.19,5.33,31.83],[11.83,15.1,7.93,24.97],[27.81,12.04,27.69,28.17],[39.85,28.25,39.53,28.58],[70.8,6.27,60.96,24.84],[75.8,2.71,68.38,31.62],[67.23,8.71,64.8,24.97],[67.81,7.85,57.54,27.55],[70.08,6.14,55.68,21.83],[66.39,3.69,58.11,26.11],[64.8,9.78,45.47,29.61]];
+ const count=heroCandleCount();
+ return Array.from({length:count},(_,i)=>{
+  const position=i*(points.length-1)/(count-1),index=Math.floor(position),t=position-index;
+  const a=points[index],b=points[Math.min(index+1,points.length-1)];
+  const values=a.map((value,j)=>(value+(b[j]-value)*t).toFixed(2));
+  return '<div class="tb-hero-candles__candle" style="--b:'+values[0]+'%;--h:'+values[1]+'%;--wb:'+values[2]+'%;--wh:'+values[3]+'%;animation-delay:'+(i/(count-1)*1.105).toFixed(3)+'s"></div>';
+ }).join('');
+}
+function heroCandles(){return '<div class="tb-hero-candles" aria-hidden="true"><div class="tb-hero-candles__chart">'+heroCandleBars()+'</div></div>';}
 /* From Uiverse.io by rushiraj_9882 - https://uiverse.io/rushiraj_9882/cowardly-earwig-51
    MIT License, Copyright (c) rushiraj_9882 (Rushiraj Sonawane) */
 function heroScrollCue(){const label=lang==='ar'?'مرّر لاستكشاف الأكاديمية':'Scroll to explore the academy';return `<a class="tb-scroll-cue" href="#academy" aria-label="${label}"><span class="tb-scroll-cue__chart" aria-hidden="true">${Array.from({length:3},()=>'<span class="tb-scroll-cue__candle"><span class="tb-scroll-cue__wick"></span><span class="tb-scroll-cue__body"></span><span class="tb-scroll-cue__wick"></span></span>').join('')}</span></a>`;}
@@ -50,33 +61,32 @@ function loadVideo(i){const entry=cfg.videos[i];if(!entry?.src)return;const host
 let backdropFrame=0,backdropCurrent=null,backdropTarget=null,backdropLastTime=0,backdropObservedMain=null,backdropLayoutObserver=null;
 function backdropAt(progress,mobile){
  const points=mobile
-  ? [[0,.73,.5,.94],[.15,.62,.49,.9],[.34,.25,.46,.82],[.55,.33,.48,.84],[.78,.56,.5,.9],[1,.5,.5,.88]]
-  : [[0,.76,.52,1],[.15,.62,.51,.9],[.34,.14,.48,.76],[.55,.22,.5,.8],[.78,.54,.53,.85],[1,.55,.55,.9]];
+  ? [[0,.83,.84,.94],[.15,.62,.49,.9],[.34,.25,.46,.82],[.55,.33,.48,.84],[.78,.56,.5,.9],[1,.5,.5,.88]]
+  : [[0,.88,.86,1],[.15,.62,.51,.9],[.34,.14,.48,.76],[.55,.22,.5,.8],[.78,.54,.53,.85],[1,.55,.55,.9]];
  let a=points[0],b=points[points.length-1];
  for(let i=1;i<points.length;i++){if(progress<=points[i][0]){a=points[i-1];b=points[i];break;}}
  const t=Math.max(0,Math.min(1,(progress-a[0])/(b[0]-a[0]||1))),ease=t*t*(3-2*t);
  const result={x:(a[1]+(b[1]-a[1])*ease)*innerWidth,y:(a[2]+(b[2]-a[2])*ease)*innerHeight,scale:a[3]+(b[3]-a[3])*ease,turn:-4+progress*11,tilt:Math.sin(progress*Math.PI*2)*5};
- if(mobile){const edge=Math.min(innerWidth*.84,360)*result.scale*.36+12;result.x=Math.max(edge,Math.min(innerWidth-edge,result.x));}
+ if(mobile){const size=Math.min(innerWidth*.84,360)*result.scale;const leftEdge=size*.36+12,rightEdge=size*.22;result.x=Math.max(leftEdge,Math.min(innerWidth-rightEdge,result.x));}
  return result;
 }
 function syncHeroCandles(){
  const candles=$('.tb-hero-candles'),art=$('.page-brand-art'),hero=$('#home');
  if(!candles)return;
  if(!art||!hero||!backdropCurrent){candles.style.opacity='0';candles.style.visibility='hidden';candles.classList.add('is-hidden');return;}
- const mobile=innerWidth<=650,left=mobile?Math.max(12,innerWidth*.04):innerWidth*.02;
- if(mobile){const actions=hero.querySelector('.actions');if(actions){const box=actions.getBoundingClientRect();const top=box.top+window.scrollY+box.height*.5-candles.offsetHeight*.5;candles.style.setProperty('--phone-candles-top',top.toFixed(2)+'px');}}
- const maximum=mobile?Math.min(innerWidth*.68,260):innerWidth*.56;
- const logoBottom=backdropCurrent.y+art.offsetWidth*backdropCurrent.scale*.38+12;
- const verticallyClear=mobile&&logoBottom<=candles.getBoundingClientRect().top;
- const available=verticallyClear?maximum:backdropCurrent.x-art.offsetWidth*backdropCurrent.scale*(mobile?.34:.38)-left-(mobile?12:24);
- const width=Math.max(0,Math.min(maximum,available));
- const remaining=hero.getBoundingClientRect().bottom;
- const visibility=Math.max(0,Math.min(1,remaining/(innerHeight*.6)));
+ const chart=candles.querySelector('.tb-hero-candles__chart');
+ if(chart&&chart.childElementCount!==heroCandleCount())chart.innerHTML=heroCandleBars();
+ const mobile=innerWidth<=650,left=mobile?12:20;
+ // A full-width chart centered in the viewport, independent of logo clearance.
+ const width=Math.max(0,innerWidth-left*2);
+ const chartHeight=mobile?180:220;
+ const top=Math.max(16,(innerHeight-chartHeight)*.5);
+ const visibility=Math.max(0,Math.min(1,hero.getBoundingClientRect().bottom/(innerHeight*.6)));
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  candles.style.setProperty('--hero-candles-scale',reduce?'1':String(.72+.28*visibility));
- const hidden=visibility===0||width<80;
- candles.style.left=left.toFixed(2)+'px';candles.style.width=width.toFixed(2)+'px';candles.style.opacity=String((mobile ? .14 : .16)*visibility);
- candles.style.visibility=hidden?'hidden':'visible';candles.classList.toggle('is-hidden',hidden);
+ candles.style.left=left.toFixed(2)+'px';candles.style.top=top.toFixed(2)+'px';
+ candles.style.width=width.toFixed(2)+'px';candles.style.opacity=String((mobile?.14:.16)*visibility);
+ candles.style.visibility=visibility===0?'hidden':'visible';candles.classList.toggle('is-hidden',visibility===0);
 }
 function paintBackdrop(){
  const scene=$('.page-background-scene');if(!scene||!backdropCurrent)return;

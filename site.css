@@ -341,3 +341,41 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
 /* Same hero exit motion on phones and desktop: shrink and fade in place. */
 .page-background-scene>.tb-hero-candles{transform:scale(var(--hero-candles-scale,1));transform-origin:left center}
 @media(prefers-reduced-motion:reduce){.page-background-scene>.tb-hero-candles{transform:none!important}}
+
+/* Approved design: lowered logo with full-size candles above it. */
+.page-background-scene>.tb-hero-candles{top:16px;bottom:auto;width:min(76vw,780px);height:220px;max-width:none;padding:0;align-items:flex-end}
+.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:220px;gap:clamp(5px,1.1vw,16px)}
+@media(max-width:650px){
+ .page-background-scene>.tb-hero-candles{top:16px;bottom:auto;width:92vw;height:180px;max-width:none;padding:0}
+ .page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:180px;gap:4px}
+}
+
+/* Centered, edge-to-edge candles; logo remains below with continuous idle motion. */
+.page-background-scene>.tb-hero-candles{left:20px;width:calc(100% - 40px);max-width:none;transform-origin:center;overflow:visible}
+.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{direction:ltr;overflow:visible;gap:clamp(3px,.8vw,12px)}
+.page-background-scene>.page-brand-art img{--logo-idle-lift:10px;animation:tb-logo-idle 6s ease-in-out infinite;animation-play-state:running;transform-origin:center}
+.page-background-scene.is-footer-docked>.page-brand-art img{animation-play-state:running}
+@keyframes tb-logo-idle{
+ 0%,100%{transform:translate3d(0,0,0) rotate(-.6deg)}
+ 50%{transform:translate3d(0,calc(-1 * var(--logo-idle-lift)),0) rotate(.6deg)}
+}
+@media(max-width:650px){
+ .page-background-scene>.tb-hero-candles{left:12px;width:calc(100% - 24px);max-width:none}
+ .page-background-scene>.tb-hero-candles .tb-hero-candles__chart{gap:3px}
+ .page-background-scene>.page-brand-art img{--logo-idle-lift:7px}
+}
+@media(prefers-reduced-motion:reduce){.page-background-scene>.page-brand-art img{animation:none!important;transform:none!important}}
+
+/* More, slimmer bars preserve the full-width chart without oversized candles. */
+.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{gap:clamp(4px,.55vw,9px)}
+.page-background-scene>.tb-hero-candles .tb-hero-candles__candle{flex:1 1 0;min-width:0}
+@media(max-width:650px){.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{gap:3px}}
+
+/* Just six additional candles: preserve their original proportions, distribute the spacing. */
+.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{justify-content:space-between;gap:0}
+.page-background-scene>.tb-hero-candles .tb-hero-candles__candle{flex:0 0 auto;width:clamp(6px,2.8vw,36px);min-width:0}
+
+/* Twenty candles on every screen; a compact, centered desktop chart. */
+@media(min-width:651px){
+ .page-background-scene>.tb-hero-candles .tb-hero-candles__chart{justify-content:center;gap:clamp(5px,.65vw,10px)}
+}
