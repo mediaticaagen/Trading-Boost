@@ -20,20 +20,20 @@ const glassStyles=[
       "how more matches Explore our Academy, including its hover and blur. */\n.more:not(.scene *){\n background:var(--tb-secondary-glass,linear-gradient(135deg,rgba(255,255,255,.065),rgba(",
       "255,255,255,.02)),rgba(20,36,58,.65));\n color:#e9f1ff;border-color:var(--tb-glass-border,rgba(210,227,255,.14));\n -webkit-backdrop-filter:blur(16px) saturate(115%);backdrop-filter:",
       "blur(16px) saturate(115%);\n box-shadow:inset 0 1px 0 rgba(255,255,255,.075),0 5px 16px rgba(0,0,0,.08);\n}\n.more:not(.scene *):hover{background:var(--tb-secondary-glass-hover,rgba(2",
-      "6,47,76,.68));border-color:rgba(210,227,255,.27);color:#fff}\n@media(max-width:650px){.more:not(.scene *){-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}\n"
+      "6,47,76,.68));border-color:rgba(210,227,255,.27);color:#fff}\n@media(max-width:650px){.more:not(.scene *){-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}\n\n:host{font",
+      "-family:var(--tb-font-en,Plus Jakarta Sans,sans-serif)}:host([lang=ar]){font-family:var(--tb-font-ar,Cairo,sans-serif)}\n\n/* Match the account guide's white-to-blue heading treatment. */\n:host",
+      " header.tb-section-intro .tb-section-title{\n background-image:var(--tb-title-gradient,linear-gradient(105deg,#edf0f7 0%,#edf0f7 40%,var(--blue,#3781fc) 100%));background-color:#edf",
+      "0f7;\n -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;\n}\n:host header.tb-section-intro .tb-section-title span{background:non",
+      "e;color:inherit;-webkit-text-fill-color:inherit}\n"
     ].join('');
 const templates=[
   {
     html: [
       "<div class=\"tb-section-main\"><header class=\"tb-section-intro\"><div class=\"tb-section-eyebrow\">HOW WE HELP</div><h2 class=\"tb-section-title\">Beyond the Charts.</h2><p>Combining know",
       "ledge, analysis, and guidance at every stage of your trading journey.</p></header><div class=\"layout\"><div class=\"timeline\" id=\"timeline\"><div class=\"track\" id=\"track\"><div class=\"",
-      "progress\" id=\"progress\"><div class=\"dot\"></div></div></div><div id=\"services\"></div><div id=\"end\"></div></div><div class=\"visual\"><div class=\"chartwrap\"><div class=\"chart\"><div cla",
-      "ss=\"charthead\"><span>XAUUSD · H1</span><span style=\"color:#69aaff\">DEMO</span></div><svg viewBox=\"0 0 280 210\" width=\"100%\" height=\"220\" preserveAspectRatio=\"none\"><g stroke=\"#7aab",
-      "ff\" opacity=\".08\"><path d=\"M0 30H280M0 70H280M0 110H280M0 150H280M0 190H280M40 0V210M90 0V210M140 0V210M190 0V210M240 0V210\"/></g><path d=\"M10 43H270\" stroke=\"#479f75\"/><path d=\"M1",
-      "0 120H270\" stroke=\"#609df3\"/><path d=\"M10 190H270\" stroke=\"#b85d62\"/><g id=\"candles\"></g><g font-size=\"9\" text-anchor=\"end\"><text x=\"270\" y=\"36\" fill=\"#5bb88a\">TARGET</text><text x",
-      "=\"270\" y=\"113\" fill=\"#82b6ff\">ENTRY</text><text x=\"270\" y=\"183\" fill=\"#cf7474\">STOP</text></g></svg></div><div class=\"signal\"><div class=\"small\">TRADING BOOST SIGNAL</div><h3 style",
-      "=\"font-size:16px\">XAUUSD · <span style=\"color:#51ba85\">BUY</span></h3><div id=\"levels\"></div><div style=\"border:1px solid #293b55;border-radius:6px;padding:9px;font-size:11px\">Mark",
-      "et Structure<br><b>Bullish Scenario</b></div><div class=\"note\">Illustrative · Not live</div></div></div></div></div></div>"
+      "progress\" id=\"progress\"><div class=\"dot\"></div></div></div><div id=\"services\"></div><div id=\"end\"></div></div><div class=\"visual\"><div class=\"tb-signal-demo\" role=\"button\" tabindex",
+      "=\"0\"><div class=\"chart tb-demo-surface tb-demo-chart-glass\" aria-hidden=\"true\"></div><div class=\"signal tb-demo-surface tb-demo-card-glass\" aria-hidden=\"true\"></div><div class=\"sig",
+      "nal tb-demo-surface tb-demo-note-glass\" aria-hidden=\"true\"></div><div class=\"tb-demo-art\"></div></div></div></div></div>"
     ].join(''),
     css: [
       "\n*{box-sizing:border-box}:host{margin:0;background:#080b12;color:#edf0f7;font-family:Arial,sans-serif}.tb-section-main{max-width:1150px;margin:auto;padding:65px 40px}.tb-section-ti",
@@ -72,20 +72,32 @@ const templates=[
       "in-inline:0}.visual{top:120px}.service p{max-width:100%}.layout{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}#end{display:none}#services>.service:last-child{margin-bottom",
       ":0;padding-bottom:0}.tb-section-main{padding-bottom:70px}@media(max-width:650px){.layout{grid-template-columns:minmax(0,1fr)}.visual{top:0}.tb-section-main{padding-bottom:46px}}\n/*",
       " On phones, show the signal/chart illustration after the five help steps. */\n@media(max-width:650px){.layout>.timeline{grid-row:1}.layout>.visual{grid-row:2;margin-top:32px;margin-",
-      "bottom:0}}\n"
+      "bottom:0}}\n\n/* Keep the existing .chart/.signal glass palette; only geometry and motion are replaced. */\n.layout>.visual{height:auto;min-width:0;display:block}\n.tb-signal-demo{posi",
+      "tion:relative;width:100%;aspect-ratio:1080/570;direction:ltr;cursor:pointer;isolation:isolate;outline-offset:5px}\n.tb-signal-demo .tb-demo-surface{position:absolute;inset:auto;marg",
+      "in:0;max-width:none;min-width:0;min-height:0;padding:0;z-index:0;pointer-events:none;animation:none;border-radius:12px;overflow:hidden}\n.tb-demo-art{position:absolute;inset:0;z-ind",
+      "ex:1;pointer-events:none}\n.tb-demo-art svg{display:block;width:100%;height:100%;overflow:visible}\n@media(max-width:650px){.tb-signal-demo{aspect-ratio:390/740}.tb-signal-demo .tb-d",
+      "emo-surface{border-radius:20px}.layout>.visual{height:auto;margin-top:32px;margin-bottom:0}}\n\n/* Arabic desktop: text timeline on the right, illustration on the left. */\n@media(min",
+      "-width:651px){\n :host([lang=ar]) .layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);direction:ltr}\n :host([lang=ar]) .layout>.timeline{grid-column:2;grid-row:1;padding-",
+      "right:36px;padding-left:45px}\n :host([lang=ar]) .layout>.visual{grid-column:1;grid-row:1}\n :host([lang=ar]) .timeline>.track{right:5px;left:auto}\n}\n\n/* Mirror the Arabic phone time",
+      "line while keeping the illustration after the steps. */\n@media(max-width:650px){\n :host([lang=ar]) .layout>.timeline{padding-right:36px;padding-left:0}\n :host([lang=ar]) .timeline>",
+      ".track{right:5px;left:auto}\n}\n\n.service.active h2{animation:none}.service{transition:opacity .45s cubic-bezier(.22,1,.36,1)}.progress{transition:height .4s cubic-bezier(.22,1,.36,1",
+      ")}\n@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}\n:host(.tb-offscreen) *,:host(.tb-offscreen) *::before,:host(.tb-offscreen) *::",
+      "after{animation-play-state:paused!important}\n\n/* Compact phone illustration with a clear gap between its two glass panels. */\n@media(max-width:650px){.tb-signal-demo{width:92%;max-",
+      "width:300px;aspect-ratio:390/780;margin-inline:auto}}\n\n:host{font-family:var(--tb-font-en,Plus Jakarta Sans,sans-serif)}:host([lang=ar]){font-family:var(--tb-font-ar,Cairo,sans-ser",
+      "if)}"
     ].join('')
   },
   {
     html: [
-      "<div class=\"tb-section-main\"><header><h2 class=\"tb-section-title\">A Different <span>Standard.</span></h2><p>Built around expertise, transparency, and a disciplined approach to the ",
-      "markets.</p></header><div class=\"stage\"><div class=\"rings\"><svg viewBox=\"0 0 500 500\" width=\"100%\" height=\"100%\"><circle cx=\"250\" cy=\"250\" r=\"225\" fill=\"none\" stroke=\"#29476f\" stro",
-      "ke-width=\".8\" stroke-dasharray=\"3 7\"/><circle cx=\"250\" cy=\"250\" r=\"187\" fill=\"none\" stroke=\"#263f61\" stroke-width=\".8\"/><circle cx=\"250\" cy=\"250\" r=\"149\" fill=\"none\" stroke=\"#20345",
-      "1\" stroke-width=\".8\"/></svg></div><div class=\"scene\"><div class=\"device\" id=\"device\"><div class=\"side\" style=\"top:65px;height:13px\"></div><div class=\"side\" style=\"top:90px;height:2",
-      "5px\"></div><div class=\"side\" style=\"top:124px;height:25px\"></div><div style=\"position:absolute;right:-2px;top:108px;width:2px;height:40px;background:#8997aa;border-radius:2px\"></di",
-      "v><div class=\"glass\"><div class=\"island\"></div><div class=\"time\">9:41</div><div class=\"status\">▮▮ ◔ ▰</div><div class=\"profile\"><div class=\"avatar\"><img src=\"assets/trading-boost-i",
-      "con.svg\" alt=\"Trading Boost logo\"></div><div><b>Trading Boost</b><small id=\"status\"></small></div></div><div id=\"screen\"></div><div class=\"home\"></div></div></div><div id=\"floating",
-      "\" style=\"display:contents\"></div></div><div class=\"features\"><div class=\"hint\">SWIPE TO EXPLORE ↔</div><div class=\"cards\" id=\"cards\"></div><div class=\"pagination\" id=\"dots\"></div><",
-      "/div></div></div>"
+      "<div class=\"tb-section-main\"><header class=\"tb-section-intro\"><div class=\"tb-section-eyebrow\">WHY TRADING BOOST</div><h2 class=\"tb-section-title\">A Different Standard.</h2><p>Built",
+      " on expertise, transparency, and a disciplined approach to gold trading.</p></header><div class=\"stage\"><div class=\"rings\"><svg viewBox=\"0 0 500 500\" width=\"100%\" height=\"100%\"><ci",
+      "rcle cx=\"250\" cy=\"250\" r=\"225\" fill=\"none\" stroke=\"#29476f\" stroke-width=\".8\" stroke-dasharray=\"3 7\"/><circle cx=\"250\" cy=\"250\" r=\"187\" fill=\"none\" stroke=\"#263f61\" stroke-width=\".",
+      "8\"/><circle cx=\"250\" cy=\"250\" r=\"149\" fill=\"none\" stroke=\"#203451\" stroke-width=\".8\"/></svg></div><div class=\"scene\"><div class=\"tb-phone-footprint\"><div class=\"tb-phone-scale\"><di",
+      "v class=\"device\" id=\"device\"><div class=\"side\" style=\"top:65px;height:13px\"></div><div class=\"side\" style=\"top:90px;height:25px\"></div><div class=\"side\" style=\"top:124px;height:25p",
+      "x\"></div><div style=\"position:absolute;right:-2px;top:108px;width:2px;height:40px;background:#8997aa;border-radius:2px\"></div><div class=\"glass\"><div class=\"island\"></div><div clas",
+      "s=\"time\">9:41</div><div class=\"status\">▮▮ ◔ ▰</div><div class=\"profile\"><div class=\"avatar\"><img src=\"assets/trading-boost-icon.svg\" alt=\"Trading Boost logo\"></div><div><b>Trading ",
+      "Boost</b><small id=\"status\"></small></div></div><div id=\"screen\"></div><div class=\"home\"></div></div></div></div></div><div id=\"floating\" style=\"display:contents\"></div></div><div ",
+      "class=\"features\"><div class=\"hint\">SWIPE TO EXPLORE ↔</div><div class=\"cards\" id=\"cards\"></div><div class=\"pagination\" id=\"dots\"></div></div></div></div>"
     ].join(''),
     css: [
       "\n*{box-sizing:border-box}:host{margin:0;background:#080b12;color:#edf0f7;font-family:Arial,sans-serif}.tb-section-main{max-width:1100px;margin:auto;padding:65px 24px;overflow:hidde",
@@ -147,18 +159,35 @@ const templates=[
       "0px}.tb-section-title{font-size:28px;letter-spacing:-.025em}header p{font-size:14px}.rings{max-width:none}.dashboard{min-width:0}.scene{max-width:100%}}\n.tb-section-title span{colo",
       "r:var(--blue,#3781fc)}\n.card.active h3{color:#edf0f7;background:none}.cards{max-width:100%}.scene{direction:ltr}.device{flex-shrink:0}.arrow{display:grid;place-items:center;flex:0 ",
       "0 16px;width:16px;height:16px}.arrow svg{display:block;width:16px;height:16px}.active .arrow{transform:translate(1px,-1px)}@media(max-width:650px){.tb-section-main{padding-top:46px",
-      ";padding-bottom:46px}}"
+      ";padding-bottom:46px}}\n header.tb-section-intro{text-align:center;max-width:860px;margin:0 auto 46px}\n header.tb-section-intro .tb-section-eyebrow{display:inline-flex;align-items:c",
+      "enter;justify-content:center;padding:8px 20px;margin:0 auto 22px;border:1px solid rgba(210,227,255,.1);border-radius:999px;background:rgba(180,204,240,.045);color:#99a8bf;font-size",
+      ":11px;font-weight:500;line-height:1.4;letter-spacing:.14em;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}\n header.tb-section-intro .tb-section-title{margin:0 auto 1",
+      "6px;color:#f4f6fb;font-size:clamp(28px,3.6vw,44px);font-weight:600;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}\n header.tb-section-intro p{max-width:65ch;margin:0 auto",
+      ";color:#aeb9cc;font-size:15px;line-height:1.75;text-align:center}\n :host([lang=ar]) header.tb-section-intro{direction:rtl;text-align:center}\n :host([lang=ar]) header.tb-section-int",
+      "ro .tb-section-eyebrow,:host([lang=ar]) header.tb-section-intro .tb-section-title{letter-spacing:0}\n :host([lang=ar]) header.tb-section-intro .tb-section-title{line-height:1.4}\n @m",
+      "edia(max-width:650px){header.tb-section-intro{margin-bottom:32px}header.tb-section-intro .tb-section-eyebrow{font-size:10px;padding:7px 16px;margin-bottom:18px}header.tb-section-in",
+      "tro .tb-section-title{font-size:28px}header.tb-section-intro p{font-size:14px;max-width:34ch}}\n \n@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:",
+      "translateY(0)}}\n:host(.tb-offscreen) *,:host(.tb-offscreen) *::before,:host(.tb-offscreen) *::after{animation-play-state:paused!important}\n\n@keyframes screen{from{opacity:0;transfo",
+      "rm:translateY(5px)}to{opacity:1;transform:translateY(0)}}\n/* Compact the phone mockup and its floating information layer on phones only. */\n@media(max-width:650px){\n .stage>.scene{",
+      "height:330px;max-width:300px;margin-inline:auto}\n .scene>.device{scale:.88;transform-origin:center}\n .scene .floating{width:115px;padding:10px;right:2%;bottom:22px}\n .stage>.rings{",
+      "width:360px;height:360px;top:155px}\n}\n\n /* Give the compact phone a real layout footprint, independent of its JS rotation. */\n .tb-phone-footprint,.tb-phone-scale{display:contents}",
+      "\n @media(max-width:650px){\n  .stage>.scene{height:300px;max-width:280px;margin-inline:auto}\n  .scene .tb-phone-footprint{display:block;position:relative;width:132.8px;height:271.2p",
+      "x;perspective:1100px}\n  .scene .tb-phone-scale{display:block;width:166px;height:339px;transform:scale(.8);transform-origin:top left}\n  .scene .tb-phone-scale>.device{width:166px;he",
+      "ight:339px;scale:1}\n  .scene .floating{width:108px;padding:9px;right:1%;bottom:12px}\n  .stage>.rings{width:320px;height:320px;top:140px}\n }\n \n:host{font-family:var(--tb-font-en,Out",
+      "fit,sans-serif)}:host([lang=ar]){font-family:var(--tb-font-ar,Cairo,sans-serif)}\n/* Give the phone illustration and feature list their own breathing room. */\n@media(min-width:901px",
+      "){\n .stage{grid-template-columns:minmax(0,46fr) minmax(0,54fr);column-gap:36px}\n .stage>.features{min-width:0}\n}\n"
     ].join('')
   },
   {
     html: [
-      "<div class=\"tb-section-main\" id=\"view\"><header><h2 class=\"tb-section-title\">Performance Beyond <span>Promises.</span></h2><p>Explore our reported monthly signal results.</p></heade",
-      "r><div class=\"dashboard\" id=\"dashboard\"><section class=\"panel\"><div class=\"head\"><h3>Performance Overview</h3><span class=\"badge\" id=\"monthBadge\"></span></div><div id=\"overview\"></",
-      "div><button id=\"openReport\" type=\"button\"><span>View Original Report</span><svg class=\"tb-performance-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" str",
-      "oke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M7 5h12v12\"/></svg></button></section><section class=\"panel\"><div class=\"hea",
-      "d\"><h3>Monthly Results</h3><span class=\"muted\">Pips</span></div><div id=\"months\" style=\"margin-top:10px\"></div><div class=\"progress\"><i id=\"progress\"></i></div><div class=\"month-pa",
-      "gination\" id=\"monthPagination\" aria-label=\"Choose month\"></div></section></div><p class=\"note\">Reported signal results are not independently verified account returns. April, Octobe",
-      "r and November totals require reconciliation. Past performance does not guarantee future results.</p></div>"
+      "<div class=\"tb-section-main\" id=\"view\"><header class=\"tb-section-intro\"><div class=\"tb-section-eyebrow\">OUR PERFORMANCE</div><h2 class=\"tb-section-title\">Results That Speak.</h2><p",
+      ">Explore our monthly gold trading results, key statistics, and original reports.</p></header><div class=\"dashboard\" id=\"dashboard\"><section class=\"panel\"><div class=\"head\"><h3>Perf",
+      "ormance Overview</h3><span class=\"badge\" id=\"monthBadge\"></span></div><div id=\"overview\"></div><button id=\"openReport\" type=\"button\"><span>View Original Report</span><svg class=\"tb",
+      "-performance-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><pat",
+      "h d=\"M5 19 19 5M7 5h12v12\"/></svg></button></section><section class=\"panel\"><div class=\"head\"><h3>Monthly Results</h3><span class=\"muted\">Pips</span></div><div id=\"months\" style=\"m",
+      "argin-top:10px\"></div><div class=\"progress\"><i id=\"progress\"></i></div><div class=\"month-pagination\" id=\"monthPagination\" aria-label=\"Choose month\"></div></section></div><p class=\"",
+      "note performance-data-note\">Reported signal results are not independently verified account returns. April, October and November totals require reconciliation.</p><p class=\"performa",
+      "nce-disclaimer\">Past performance does not guarantee future results.</p></div>"
     ].join(''),
     css: [
       "\n*{box-sizing:border-box}:host{margin:0;background:#080b12;color:#edf0f7;font:15px Arial,sans-serif}.tb-section-main{max-width:1120px;margin:auto;padding:60px 22px}.tb-section-titl",
@@ -208,16 +237,41 @@ const templates=[
       "rgba(6,17,33,.97))}.count{position:absolute;bottom:16px;right:32px}.note{line-height:1.7}.modes{display:none}@media(max-width:650px){.tb-section-main{padding:46px 20px}.tb-section-",
       "title{font-size:28px;letter-spacing:-.025em}header p{font-size:14px}.rings{max-width:none}.dashboard{min-width:0}.scene{max-width:100%}}\n.tb-section-title span{color:var(--blue,#37",
       "81fc)}\n.stats b{display:flex;align-items:center;gap:6px}.tb-performance-icon{display:block;width:18px;height:18px;flex:0 0 18px;margin:0;fill:none;stroke:currentColor}#openReport{d",
-      "isplay:inline-flex;align-items:center;gap:6px}#openReport .tb-performance-icon{width:14px;height:14px;flex-basis:14px}"
+      "isplay:inline-flex;align-items:center;gap:6px}#openReport .tb-performance-icon{width:14px;height:14px;flex-basis:14px}\n.performance-disclaimer{font-size:12px;line-height:1.7;color:",
+      "#94a3b8;text-align:center;max-width:65ch;margin:16px auto 0}.performance-data-note{font-size:12px;line-height:1.7}\n header.tb-section-intro{text-align:center;max-width:860px;margin",
+      ":0 auto 46px}\n header.tb-section-intro .tb-section-eyebrow{display:inline-flex;align-items:center;justify-content:center;padding:8px 20px;margin:0 auto 22px;border:1px solid rgba(2",
+      "10,227,255,.1);border-radius:999px;background:rgba(180,204,240,.045);color:#99a8bf;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:.14em;-webkit-backdrop-filter:blur(",
+      "16px);backdrop-filter:blur(16px)}\n header.tb-section-intro .tb-section-title{margin:0 auto 16px;color:#f4f6fb;font-size:clamp(28px,3.6vw,44px);font-weight:600;line-height:1.2;lette",
+      "r-spacing:-.035em;text-wrap:balance}\n header.tb-section-intro p{max-width:65ch;margin:0 auto;color:#aeb9cc;font-size:15px;line-height:1.75;text-align:center}\n :host([lang=ar]) head",
+      "er.tb-section-intro{direction:rtl;text-align:center}\n :host([lang=ar]) header.tb-section-intro .tb-section-eyebrow,:host([lang=ar]) header.tb-section-intro .tb-section-title{letter",
+      "-spacing:0}\n :host([lang=ar]) header.tb-section-intro .tb-section-title{line-height:1.4}\n @media(max-width:650px){header.tb-section-intro{margin-bottom:32px}header.tb-section-intro",
+      " .tb-section-eyebrow{font-size:10px;padding:7px 16px;margin-bottom:18px}header.tb-section-intro .tb-section-title{font-size:28px}header.tb-section-intro p{font-size:14px;max-width:",
+      "34ch}}\n \n.progress i{transform-origin:left center;transform:scaleX(0)}\n@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}\n:host(.tb-",
+      "offscreen) *,:host(.tb-offscreen) *::before,:host(.tb-offscreen) *::after{animation-play-state:paused!important}\n\n:host{font-family:var(--tb-font-en,Plus Jakarta Sans,sans-serif)}:",
+      "host([lang=ar]){font-family:var(--tb-font-ar,Cairo,sans-serif)}\n/* Smaller, readable performance cards on phones only. */\n@media(max-width:650px){\n #dashboard{width:100%;max-width:",
+      "340px;margin:24px auto 14px;gap:14px;font-size:12px}\n #dashboard>.panel{padding:13px;border-radius:16px}\n #dashboard .head{gap:6px}\n #dashboard .head h3{font-size:13px;line-height:",
+      "1.4}\n #dashboard .badge{font-size:10px;padding:3px 6px}\n #dashboard .muted{font-size:11px;line-height:1.45}\n #dashboard .metric{margin:10px 0 7px}\n #dashboard .total{font-size:26px",
+      ";line-height:1.2;margin:3px 0}\n #dashboard .stats{gap:8px}\n #dashboard .stats>div{padding:8px;border-radius:8px;min-width:0}\n #dashboard .stats small{font-size:10px}\n #dashboard .s",
+      "tats b{font-size:18px;line-height:1.4;gap:4px}\n #dashboard .tb-performance-icon{width:14px;height:14px;flex-basis:14px}\n #dashboard .ratio{margin:7px 0;height:4px}\n #dashboard .cha",
+      "rt{display:block;width:100%;height:80px;margin-top:4px}\n #dashboard .warn{font-size:9px;line-height:1.5;margin:7px 0}\n #dashboard #openReport{font-size:11px;padding-top:5px}\n #dash",
+      "board .month{padding:8px 3px;gap:7px;font-size:11px;min-height:37px}\n #dashboard .month span{width:58px;flex-shrink:0}\n #dashboard .month strong{min-width:48px;font-size:11px}\n #da",
+      "shboard .month .month-spark{width:38px;flex-basis:38px;height:18px}\n #dashboard .track{height:6px;min-width:20px}\n #dashboard .progress{margin:10px 0 6px}\n #dashboard .month-pagina",
+      "tion{padding:8px 0 2px}\n}\n\n/* Report action matches the site's secondary glass buttons. */\n#dashboard #openReport{\n display:inline-flex;align-items:center;justify-content:center;ga",
+      "p:7px;\n width:fit-content;max-width:100%;min-height:36px;margin-top:10px;padding:8px 14px;\n border:1px solid var(--tb-glass-border,rgba(210,227,255,.14));border-radius:999px;\n back",
+      "ground:var(--tb-secondary-glass,linear-gradient(135deg,rgba(255,255,255,.065),rgba(255,255,255,.02)),rgba(20,36,58,.65));\n color:#dce9ff;font:inherit;font-size:12px;font-weight:500",
+      ";line-height:1.4;text-decoration:none;\n -webkit-backdrop-filter:blur(16px) saturate(115%);backdrop-filter:blur(16px) saturate(115%);\n box-shadow:inset 0 1px 0 rgba(255,255,255,.075",
+      "),0 5px 16px rgba(0,0,0,.08);cursor:pointer;\n}\n#dashboard #openReport:hover{background:var(--tb-secondary-glass-hover,rgba(26,47,76,.68));border-color:rgba(210,227,255,.27);color:#",
+      "fff}\n#dashboard #openReport .tb-performance-icon{width:14px;height:14px;flex-basis:14px;margin:0}\n#dashboard .warn{color:#a7c9ff}\n@media(max-width:650px){#dashboard #openReport{min",
+      "-height:34px;padding:7px 12px;font-size:11px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}\n"
     ].join('')
   },
   {
     html: [
-      "<div class=\"tb-section-main\" id=\"app\">\n<div class=\"heading\"><div class=\"eyebrow\">✦ TRADING BOOST COMMUNITY</div><h2 class=\"tb-section-title\">Loved by <span>Our Traders.</span></h2>",
-      "<div class=\"sub\">Real conversations. Meaningful connections.</div></div>\n<section class=\"desktop\" id=\"desktop\"><div class=\"row\" id=\"d1\"></div><div class=\"row extra\" id=\"d2\"></div><",
-      "div class=\"bottom\"><span class=\"count\" id=\"dc\">Showing 4 of 8 experiences</span><button class=\"more\" id=\"dm\">SHOW MORE ↓</button></div></section>\n<section class=\"phone\" id=\"phone\">",
-      "<div class=\"row\" id=\"p1\"></div><div class=\"row\" id=\"p2\"></div><div class=\"row extra\" id=\"p3\"></div><div class=\"row extra\" id=\"p4\"></div><div class=\"bottom\"><span class=\"count\" id=\"",
-      "pc\">Showing 4 of 8 experiences</span><button class=\"more\" id=\"pm\">SHOW MORE ↓</button></div><div class=\"hint\" id=\"hint\">AUTOMATIC HIGHLIGHT · EVERY 4 SECONDS</div></section>\n</div>"
+      "<div class=\"tb-section-main\" id=\"app\">\n<header class=\"tb-section-intro\"><div class=\"tb-section-eyebrow\">CLIENT EXPERIENCES</div><h2 class=\"tb-section-title\">Their Results. Their Fe",
+      "edback.</h2><p>Explore real trading outcomes and firsthand experiences shared by our clients.</p></header>\n<section class=\"desktop\" id=\"desktop\"><div class=\"row\" id=\"d1\"></div><div",
+      " class=\"row extra\" id=\"d2\"></div><div class=\"bottom\"><button class=\"more\" id=\"dm\">SHOW MORE ↓</button></div></section>\n<section class=\"phone\" id=\"phone\"><div class=\"row\" id=\"p1\"></",
+      "div><div class=\"row\" id=\"p2\"></div><div class=\"row extra\" id=\"p3\"></div><div class=\"row extra\" id=\"p4\"></div><div class=\"bottom\"><button class=\"more\" id=\"pm\">SHOW MORE ↓</button></",
+      "div><div class=\"hint\" id=\"hint\">AUTOMATIC HIGHLIGHT · EVERY 4 SECONDS</div></section>\n</div>"
     ].join(''),
     css: [
       "\n*{box-sizing:border-box}:host{margin:0;padding:24px 12px;background:#080e19;color:#edf0f7;font-family:Arial,sans-serif}#app{max-width:1150px;margin:auto}.heading{text-align:center",
@@ -262,10 +316,24 @@ const templates=[
       "lue,#3781fc)}.bubble{background:#10243e;border:1px solid rgba(55,129,252,.12)}.bubble.sent{background:rgba(55,129,252,.22);border-color:rgba(55,129,252,.3)}\n/* Eight-item feedback ",
       "entrance: 100ms steps, only when each card scrolls into view. */\n.tb-feedback-entrance .card{--tb-feedback-rest-opacity:1}\n.tb-feedback-entrance .card.inactive{--tb-feedback-rest-o",
       "pacity:.6}\n.tb-feedback-entrance .phone .card.inactive{--tb-feedback-rest-opacity:.57}\n.tb-feedback-entrance .card.tb-feedback-pending{opacity:0;visibility:hidden;transform:transla",
-      "teY(24px);pointer-events:none}\n.tb-feedback-entrance .card.tb-feedback-entering{\n animation:tb-feedback-list-in .6s cubic-bezier(.2,.75,.25,1) var(--tb-feedback-delay,0ms) both;\n p",
-      "ointer-events:none;\n}\n.tb-feedback-entrance .extra{animation:none}\n@keyframes tb-feedback-list-in{\n from{opacity:0;transform:translateY(24px)}\n to{opacity:var(--tb-feedback-rest-op",
+      "teY(12px);pointer-events:none}\n.tb-feedback-entrance .card.tb-feedback-entering{\n animation:tb-feedback-list-in .72s cubic-bezier(.22,1,.36,1) var(--tb-feedback-delay,0ms) both;\n p",
+      "ointer-events:none;\n}\n.tb-feedback-entrance .extra{animation:none}\n@keyframes tb-feedback-list-in{\n from{opacity:0;transform:translateY(12px)}\n to{opacity:var(--tb-feedback-rest-op",
       "acity,1);transform:translateY(0)}\n}\n@media(prefers-reduced-motion:reduce){\n .tb-feedback-entrance .card.tb-feedback-pending,.tb-feedback-entrance .card.tb-feedback-entering{\n  opac",
-      "ity:var(--tb-feedback-rest-opacity,1);visibility:visible;transform:none;animation:none;pointer-events:auto;\n }\n}\n"
+      "ity:var(--tb-feedback-rest-opacity,1);visibility:visible;transform:none;animation:none;pointer-events:auto;\n }\n}\n\n header.tb-section-intro{text-align:center;max-width:860px;margin:",
+      "0 auto 46px}\n header.tb-section-intro .tb-section-eyebrow{display:inline-flex;align-items:center;justify-content:center;padding:8px 20px;margin:0 auto 22px;border:1px solid rgba(21",
+      "0,227,255,.1);border-radius:999px;background:rgba(180,204,240,.045);color:#99a8bf;font-size:11px;font-weight:500;line-height:1.4;letter-spacing:.14em;-webkit-backdrop-filter:blur(1",
+      "6px);backdrop-filter:blur(16px)}\n header.tb-section-intro .tb-section-title{margin:0 auto 16px;color:#f4f6fb;font-size:clamp(28px,3.6vw,44px);font-weight:600;line-height:1.2;letter",
+      "-spacing:-.035em;text-wrap:balance}\n header.tb-section-intro p{max-width:65ch;margin:0 auto;color:#aeb9cc;font-size:15px;line-height:1.75;text-align:center}\n :host([lang=ar]) heade",
+      "r.tb-section-intro{direction:rtl;text-align:center}\n :host([lang=ar]) header.tb-section-intro .tb-section-eyebrow,:host([lang=ar]) header.tb-section-intro .tb-section-title{letter-",
+      "spacing:0}\n :host([lang=ar]) header.tb-section-intro .tb-section-title{line-height:1.4}\n @media(max-width:650px){header.tb-section-intro{margin-bottom:32px}header.tb-section-intro ",
+      ".tb-section-eyebrow{font-size:10px;padding:7px 16px;margin-bottom:18px}header.tb-section-intro .tb-section-title{font-size:28px}header.tb-section-intro p{font-size:14px;max-width:3",
+      "4ch}}\n \n@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}\n:host(.tb-offscreen) *,:host(.tb-offscreen) *::before,:host(.tb-offscreen",
+      ") *::after{animation-play-state:paused!important}\n\n:host{font-family:var(--tb-font-en,Plus Jakarta Sans,sans-serif)}:host([lang=ar]){font-family:var(--tb-font-ar,Cairo,sans-serif)}",
+      "\n/* Synchronize mobile feedback expansion and content transitions. */\n@media(max-width:650px){\n #phone .card{contain:layout style;transition:flex .4s cubic-bezier(.22,1,.36,1),opac",
+      "ity .3s ease-out;touch-action:pan-y;-webkit-tap-highlight-color:transparent}\n #phone .card .chat{transition:opacity .22s ease-out,transform .3s cubic-bezier(.22,1,.36,1);transition",
+      "-delay:0s}\n #phone .card.active .chat{transition-delay:0s}\n #phone .card .foot{transition:opacity .22s ease-out}\n}\n@media(prefers-reduced-motion:reduce){#phone .card,#phone .card .",
+      "chat,#phone .card .foot{transition:none!important}}\n\n/* Show more responds immediately without the initial stagger delay. */\n#desktop.expanded .row.extra,#phone.expanded .row.extra",
+      "{animation:none}\n#desktop .bottom,#phone .bottom{justify-content:flex-end}\n"
     ].join('')
   }
 ];
@@ -273,18 +341,133 @@ const setups=[function(sectionDocument, listen, timeout, clearTimer, animationFr
 const document=sectionDocument,addEventListener=listen,setTimeout=timeout,clearTimeout=clearTimer,requestAnimationFrame=animationFrame,cancelAnimationFrame=cancelFrame,IntersectionObserver=observe,matchMedia=media;
 
 const items=[['Trading Education','Build a strong foundation in gold trading through practical strategies and structured learning.','<path d="M2 10L12 5l10 5-10 5-10-5ZM6 12v5q6 5 12 0v-5M22 10v7"/>'],['Market Analysis','Understand gold price movements through technical and fundamental analysis.','<path d="M3 3v18h18M6 15l5-5 4 3 6-8M16 5h5v5"/>'],['Daily Trading Signals','Receive clear trading opportunities with entry points, take-profit levels, and stop-loss guidance.','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>'],['Risk Management','Learn how to manage exposure, protect your capital, and develop trading discipline.','<path d="M12 3L2 21h20L12 3ZM12 9v5"/><circle cx="12" cy="17" r=".7"/>'],['Ongoing Support','Get 24/7 support and expert guidance to help you navigate the gold market with confidence.','<path d="M3 13v-2a9 9 0 0118 0v2M3 13h4v6H5q-2 0-2-2v-4ZM21 13h-4v6h2q2 0 2-2v-4ZM17 19q0 3-5 3"/>']];
-document.getElementById('services').innerHTML=items.map((s,i)=>`<section class="service ${i===0?'active':''}"><svg viewBox="0 0 24 24">${s[2]}</svg><h2><span class="service-number" dir="ltr">0${i+1}</span> ${s[0]}</h2><p>${s[1]}</p></section>`).join('');document.getElementById('levels').innerHTML=[['Entry','4,128.40'],['Stop Loss','4,109.80'],['Target 1','4,151.20'],['Target 2','4,176.60']].map(a=>`<div class="level"><span>${a[0]}</span><b>${a[1]}</b></div>`).join('');document.getElementById('candles').innerHTML=[177,164,171,149,137,145,120,128,104,91,99,71,79,54,37,45,24].map((y,i)=>{let x=16+i*15,c=i%4===2?'#c45e62':'#32ac76',h=10+i*7%12;return `<g class="candle" style="--delay:${i*145+250}ms"><path d="M${x} ${y-8}V${y+h+8}" stroke="${c}"/><rect x="${x-4}" y="${y}" width="8" height="${h}" fill="${c}" rx="1"/></g>`}).join('');const candleGroup=document.getElementById('candles');const chartObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){candleGroup.querySelectorAll('.candle').forEach(c=>{c.style.animation='none';c.getBoundingClientRect();c.style.animation=''});chartObserver.unobserve(entry.target)}})},{threshold:.25});chartObserver.observe(document.querySelector('.chart'));const sections=[...document.querySelectorAll('.service')],timeline=document.getElementById('timeline'),track=document.getElementById('track'),progress=document.getElementById('progress');let anchors=[];function layout(){let base=timeline.getBoundingClientRect().top;anchors=sections.map(s=>{let r=s.querySelector('h2').getBoundingClientRect();return r.top+r.height/2-base});track.style.top=anchors[0]+'px';track.style.height=anchors[4]-anchors[0]+'px';document.getElementById('end').style.height='0px';update()}function update(){let base=timeline.getBoundingClientRect().top,point=innerHeight*.38-base,index=0;for(let i=1;i<anchors.length;i++)if(point>=(anchors[i-1]+anchors[i])/2)index=i;if(scrollY+innerHeight>=document.documentElement.scrollHeight-2&&scrollY>0)index=4;progress.style.height=anchors[index]-anchors[0]+'px';sections.forEach((s,i)=>s.classList.toggle('active',i===index));}addEventListener('scroll',update,{passive:true});addEventListener('resize',layout);layout();
+document.getElementById('services').innerHTML=items.map((s,i)=>`<section class="service ${i===0?'active':''}"><svg viewBox="0 0 24 24">${s[2]}</svg><h2><span class="service-number" dir="ltr">0${i+1}</span> ${s[0]}</h2><p>${s[1]}</p></section>`).join('');
+// Responsive signal simulation adapted from the owner's supplied HTML.
+(() => {
+const root=document.querySelector('.tb-signal-demo');
+const art=root.querySelector('.tb-demo-art'),chartGlass=root.querySelector('.tb-demo-chart-glass'),cardGlass=root.querySelector('.tb-demo-card-glass'),noteGlass=root.querySelector('.tb-demo-note-glass');
+const arabic=window.document.documentElement.lang==='ar';
+const copy={'TRADING BOOST SIGNAL':'إشارة تريدينغ بوست','now':'الآن','Entry':'الدخول','Stop Loss':'وقف الخسارة','Target 1':'الهدف الأول','Target 2':'الهدف الثاني','Total Pips:':'مجموع النقاط:','Market Structure':'هيكل السوق','Bearish Scenario':'سيناريو هبوطي','Bullish Scenario':'سيناريو صعودي','Illustrative · Not live':'توضيحي · غير مباشر','DEMO':'تجريبي','BUY':'شراء','SELL':'بيع','ENTRY':'الدخول','STOP':'وقف الخسارة','TP1':'الهدف 1','TP2':'الهدف 2'};
+const translate=text=>arabic?(copy[text]||text):text;
+const surface=(node,x,y,w,h,opacity,W,H)=>{node.style.left=x/W*100+'%';node.style.top=y/H*100+'%';node.style.width=w/W*100+'%';node.style.height=h/H*100+'%';node.style.opacity=String(opacity)};
+function draw(time,m=false,mx=-500,my=-500){
+const W=m?390:1080,H=m?780:570, sell=time>=8,t=(time%8)*1.5,dir=sell?-1:1,entry=sell?4176.6:4128.4;
+const green='#32ac76',red='#c45e62',blue='#7eb1ff',ink='#edf0f7',soft='#8e9bb0',accent=sell?red:green;
+const fmt=n=>n.toFixed(2).replace(/^(\d)(\d{3})/,'$1,$2'),cl=x=>Math.max(0,Math.min(1,x)),e=x=>cl(x)**2*(3-2*cl(x)),pr=x=>fmt(entry+x*dir);
+let s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'" font-family="'+(arabic?'Cairo':'Plus Jakarta Sans')+'" role="img" aria-label="Trading Boost illustrative XAUUSD '+(sell?'sell':'buy')+' simulation">';
+function box(x,y,w,h,r,fill,stroke='none',op=1){s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'" stroke="'+stroke+'" opacity="'+op+'"/>'}
+function txt(x,y,str,size=15,color=ink,weight=500,anchor='start',space=0){str=translate(str);if(arabic&&/[\u0600-\u06ff]/.test(str))space=0;s+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" font-weight="'+weight+'" text-anchor="'+anchor+'" letter-spacing="'+space+'">'+str+'</text>'}
+function line(a,b,c,d,col,width=1,o=1,dash=''){s+='<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="'+col+'" opacity="'+o+'" stroke-width="'+width+'" '+(dash?'stroke-dasharray="'+dash+'"':'')+'/>'}
+function dot(x,y,r,col,op=1){s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'" opacity="'+op+'"/>'}
+function group(x,y,o=1){s+='<g transform="translate('+x+' '+y+')" opacity="'+o+'">'}
+s+='<defs><linearGradient id="panel" x1="0" y1="0" x2="0.76" y2="1"><stop stop-color="#1d293a"/><stop offset=".63" stop-color="#162131"/><stop offset="1" stop-color="#0f1827"/></linearGradient><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#141f2e"/><stop offset="1" stop-color="#0d1423"/></linearGradient></defs>';
+// The website background remains visible through the glass panels.
+let path=sell?[-4,-1,4,8,5,12,18,15,22.8,30,27,35,43,39,48.2]:[-5,-2,5,9,2,13,11,18,22.8,20,29,36,32,41,48.2];
+const sec=time%8,open=(1-Math.cos(Math.PI*cl((sec-.56)/1.26)))/2,leave=e((sec-7.60)/.4),arrive=e(sec/.43),chart=e((sec-1.62)/.58);
+const phase=sec*Math.PI/2,cardFloat=(m?3:5)*Math.sin(phase),chartFloat=(m?3:5)*Math.sin(phase-(m?.55:1.15));
+let pos=1+13*cl((sec-2.24)/4.65),j=Math.min(13,Math.floor(pos)),u=pos-j;
+function price(n,v){
+let a=path[n],b=path[n+1],d=Math.sign(b-a),w=[a,a-d*1.45,a+.71*(b-a),a+.52*(b-a),b],k=Math.min(3,Math.floor(v*4));
+return w[k]+(w[k+1]-w[k])*e(v*4-k)}
+let hit1=pos>=8,hit2=pos>=14;
+let cw=m?366:600,ch=m?380:478,left=m?17:51,right=cw-(m?16:29),top=m?62:73,bottom=ch-25;
+group(m?12:452+23*(1-chart),(m?384+20*(1-chart):28)+chartFloat,chart*(1-leave));
+surface(chartGlass,m?12:452+23*(1-chart),(m?384+20*(1-chart):28)+chartFloat,cw,ch,chart*(1-leave),W,H);
+box(0,0,cw,ch,22,'none','none');
+txt(right,m?30:43,'DEMO',m?14:18,blue,700,'end');
+for(let a=1;a<4;a++)line(left+(right-left)*a/4,top,left+(right-left)*a/4,bottom,'#1a283b',2);
+for(let a=0;a<6;a++)line(left,top+25+a*(bottom-top-48)/5,right,top+25+a*(bottom-top-48)/5,'#1b293a',1.5);
+let y=v=>top+(sell?(v+16):(54-v))*(bottom-top)/70;
+let step=(right-left-(m?84:119))/14;
+const cy=y(price(j,u)),pw=m?73:96,ph=m?22:28;
+for(let [v,label,c] of [[0,'ENTRY',blue],[-10,'STOP',red],[22.8,'TP1',green],[48.2,'TP2',green]]){
+let hit=v===22.8?hit1:v===48.2?hit2:false;
+line(left,y(v),right,y(v),c,hit?2.3:1.6,.86);
+let ty=y(v)-9;if(ty<cy+ph/2+16&&ty>cy-ph/2-5)ty=cy<y(v)-4?cy+ph/2+(m?15:19):cy-ph/2-6;txt(right,ty,label+(hit?' HIT':''),m?11:15,c,hit?700:500,'end',1)}
+for(let n=0;n<=j;n++){
+let x=left+step*(n+.5),v=n===j?u:1,a=path[n],b=price(n,v),c=dir*(b-a)>=0?green:red,all=[a,b];
+for(let q=1;q<=3;q++)if(v>=q/4)all.push(price(n,q/4));
+line(x,y(Math.min(...all)),x,y(Math.max(...all)),c,m?2:3);
+box(x-step*.275,Math.min(y(a),y(b)),step*.55,Math.max(2,Math.abs(y(a)-y(b))),1.8,c);
+if(n===j){line(left,cy,right-pw,cy,"#e1f2ff",1.3,.93,"5 4");box(right-pw,cy-ph/2,pw,ph,5,c);txt(right-pw/2,cy+(m?4:5),pr(b),m?13:16,"#060e1a",750,"middle");dot(x,y(b),5+5*(t*1.4%1),c,.23);dot(x,y(b),3.2,'#e1f7ff')}}
+if(hit1)txt(left+10,m?30:43,(hit2?'TP2':'TP1')+' HIT  ·  '+pr(hit2?48.2:22.8),m?14:17,green,650);
+s+='</g>';
+let w=m?366:390,h=m?342:544,p=m?20:26,r=w-p;
+const nh=m?66:94,nw=w-28,pulse=Math.max(0,1-sec/1.35),scale=(m?.88:.85)+open*(m?.12:.15)-.15*(1-arrive)-.05*leave;
+let cx=W/2+((m?12:32)+w/2-W/2)*open,hh=nh+(h-nh)*open,topY=(H-scale*hh)/2+open*((m?9:13)-(H-h)/2);
+group(cx-w*scale/2,topY-15*leave+cardFloat,arrive*(1-leave));
+s+='<g transform="scale('+scale+')">';
+surface(cardGlass,cx-w*scale/2+14*(1-open)*scale,topY-15*leave+cardFloat,(nw+28*open)*scale,hh*scale,e(open*3)*arrive*(1-leave),W,H);
+group(14,(m?11:21)*open);
+const shell=1-e((open-.12)/.86);surface(noteGlass,cx-w*scale/2+14*scale,topY-15*leave+cardFloat+(m?11:21)*open*scale,nw*scale,nh*scale,shell*arrive*(1-leave),W,H);group(0,0,shell);
+box(0,0,nw,nh,18,'none','none');
+box(0,0,nw,nh,18,'#3781fc','#9bd4ff',.28*pulse);s+="</g>";
+const cy2=nh/2,side=m?40:50,mid=14+side/2;
+box(14,cy2-side/2,side,side,side*.29,'#0b1425','#30496c');
+s+='<image href="assets/trading-boost-icon.svg" x="'+(mid-side*.3)+'" y="'+(cy2-side*.3)+'" width="'+(side*.6)+'" height="'+(side*.6)+'" preserveAspectRatio="xMidYMid meet"/>';
+let xx=mid+side/2+13;
+txt(xx,cy2-(m?7:10),'TRADING BOOST SIGNAL',m?10:11,'#accdf6',650,'start',.65);
+txt(nw-15,cy2-(m?7:10),'now',m?11:12,'#adc2dc',450,'end');
+txt(xx,cy2+(m?19:24),'XAUUSD',m?21:25,ink,700);
+let chip=xx+(m?105:125),yy=cy2+(m?11:15);
+box(chip,yy-13,77,26,13,accent,'none',.14);
+dot(chip+14,yy,4+6*(sec%1),accent,.35*(1-sec%1));dot(chip+14,yy,3.4,accent);
+txt(chip+46,yy+5,sell?'SELL':'BUY',15,accent,700,'middle');
+s+='</g>';
+const reveal=(d)=>{let a=e((sec-d)/.35);group(0,(1-a)*6,a)};
+let labels=['Entry','Stop Loss','Target 1','Target 2'];
+[0,-10,22.8,48.2].forEach((v,i)=>{
+let yy=(m?99:165)+i*(m?28:42),hit=(i===2&&hit1)||(i===3&&hit2);
+reveal(1.17+i*.068);txt(p,yy,labels[i],m?16:22,ink);txt(r,yy,pr(v),m?17:22,hit?green:ink,700,'end');s+='</g>'});
+const total=Math.round(((hit1?22.8:0)+(hit2?48.2:0))*10),ty=m?220:355;
+reveal(1.51);line(p,ty-(m?26:38),r,ty-(m?26:38),"#334961");
+txt(p,ty,"Total Pips:",m?16:21,ink,600);txt(r,ty,(total?"+":"")+total,m?18:23,total?green:soft,700,"end");
+s+='</g>';reveal(1.64);let by=m?231:379;
+box(p,by,w-2*p,m?67:92,10,'none','#293b55');
+txt(p+15,by+(m?24:37),'Market Structure',m?14:19);
+txt(p+15,by+(m?49:68),sell?'Bearish Scenario':'Bullish Scenario',m?16:20,ink,700);
+txt(p,h-(m?16:34),'Illustrative · Not live',m?13:17,soft);
+return s+'</g></g></g></svg>'}
+
+
+const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+let paused=reduced.matches,clock=paused?7:0,last=performance.now(),visible=!('IntersectionObserver'in window),userPaused=false;
+const paint=()=>{art.innerHTML=draw(clock,matchMedia('(max-width:650px)').matches);root.setAttribute('aria-pressed',String(paused));root.setAttribute('aria-label',arabic?'إيقاف أو استئناف المحاكاة التوضيحية':'Pause or resume illustrative simulation');root.removeAttribute('title')};
+function run(now){if(!paused&&visible&&!window.TB_SCROLL_ACTIVE){if(now-last>=24){clock=(clock+Math.min(now-last,100)/1000)%16;last=now;paint()}}else last=now;requestAnimationFrame(run)}
+root.onclick=()=>{if(reduced.matches)return;userPaused=!userPaused;paused=userPaused;last=performance.now();paint()};
+root.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();root.click()}};
+if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);last=performance.now()},{threshold:.05}).observe(root);
+reduced.addEventListener('change',event=>{paused=event.matches||userPaused;if(event.matches)clock=7;last=performance.now();paint()});
+addEventListener('resize',paint,{passive:true});paint();requestAnimationFrame(run);
+})();
+
+const sections=[...document.querySelectorAll('.service')],timeline=document.getElementById('timeline'),track=document.getElementById('track'),progress=document.getElementById('progress');
+let anchors=[],timelineTop=0,lastService=-1,timelineQueued=false;
+function update(){
+ const point=innerHeight*.38+scrollY-timelineTop;let index=0;
+ for(let i=1;i<anchors.length;i++)if(point>=(anchors[i-1]+anchors[i])/2)index=i;
+ if(index===lastService)return;lastService=index;
+ progress.style.height=anchors[index]-anchors[0]+'px';
+ sections.forEach((section,i)=>section.classList.toggle('active',i===index));
+}
+function layout(){
+ const base=timeline.getBoundingClientRect().top;timelineTop=base+scrollY;
+ anchors=sections.map(section=>{const box=section.querySelector('h2').getBoundingClientRect();return box.top+box.height*.5-base});
+ track.style.top=anchors[0]+'px';track.style.height=anchors.at(-1)-anchors[0]+'px';lastService=-1;update();
+}
+function queueTimeline(){if(!timelineQueued){timelineQueued=true;requestAnimationFrame(()=>{timelineQueued=false;update()})}}
+addEventListener('scroll',queueTimeline,{passive:true});addEventListener('resize',layout,{passive:true});layout();
 
 },
 function(sectionDocument, listen, timeout, clearTimer, animationFrame, cancelFrame, observe, media){
 const document=sectionDocument,addEventListener=listen,setTimeout=timeout,clearTimeout=clearTimer,requestAnimationFrame=animationFrame,cancelAnimationFrame=cancelFrame,IntersectionObserver=observe,matchMedia=media;
 
-const data=[['Gold Market Expertise','Specialized attention to XAUUSD.','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>','XAUUSD Focus','Dedicated market expertise','Market insights','Gold Market'],['Analysis Before Action','Structured insights. Clear reasoning.','<path d="M3 3v18h18M6 16l5-6 4 3 6-9M16 4h5v5"/>','Market Intelligence','Research before decisions','Research & analysis','Market Intelligence'],['Transparency & Discipline','Defined risk and realistic expectations.','<path d="M12 2l9 4v6q0 6-9 10Q3 18 3 12V6l9-4ZM8 12l3 3 5-6"/>','Risk Management','Clarity before every setup','Risk awareness','Risk Defined.'],['Continuous Guidance','Support beyond the trading signals.','<path d="M3 13v-2a9 9 0 0118 0v2M3 13h4v6H5q-2 0-2-2v-4ZM21 13h-4v6h2q2 0 2-2v-4ZM17 19q0 3-5 3"/>','Personal Guidance','Learn. Understand. Improve.','Academy support','Stay Connected.']];
+const data=[['Gold Market Expertise','Specialized knowledge and dedicated focus on XAUUSD.','<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/>','XAUUSD Focus','Dedicated market expertise','Market insights','Gold Market'],['Analysis Before Action','Understand the reasoning behind every trading opportunity.','<path d="M3 3v18h18M6 16l5-6 4 3 6-9M16 4h5v5"/>','Market Intelligence','Research before decisions','Research & analysis','Market Intelligence'],['Transparent Performance','Real monthly results with access to original reports.','<path d="M12 2l9 4v6q0 6-9 10Q3 18 3 12V6l9-4ZM8 12l3 3 5-6"/>','Risk Management','Clarity before every setup','Risk awareness','Risk Defined.'],['Personalized Guidance','Direct support tailored to your trading journey.','<path d="M3 13v-2a9 9 0 0118 0v2M3 13h4v6H5q-2 0-2-2v-4ZM21 13h-4v6h2q2 0 2-2v-4ZM17 19q0 3-5 3"/>','Personal Guidance','Learn. Understand. Improve.','Academy support','Stay Connected.']];
 function chart(){let p=[4121,4124,4122,4127,4130,4125,4124,4128,4133,4131,4137,4142,4138,4136,4141,4140,4148,4152,4147,4143,4146,4151,4156,4153,4158,4162],y=n=>145-(n-4110)*2.25;return `<div style="background:#0c111c;border:1px solid #253246;border-radius:7px;overflow:hidden"><div style="padding:7px 6px;font-size:9px;display:flex;justify-content:space-between"><b>XAUUSD</b><span style="color:#93a6bf">1H · USD</span></div><div style="font-size:7px;color:#26a69a;padding:0 6px">4,162.00 &nbsp; +0.96%</div><svg viewBox="0 0 166 185" width="100%">${[4110,4125,4140,4155,4170].map(n=>`<path d="M0 ${y(n)}H130" stroke="#253143" stroke-width=".5"/><text x="133" y="${y(n)+2}" fill="#8494ac" font-size="6">${n}</text>`).join('')}${[25,50,75,100,125].map(x=>`<path d="M${x} 0V170" stroke="#253143" stroke-width=".5"/>`).join('')}${p.slice(1).map((c,i)=>{let o=p[i],x=5+i*4.9,col=c>=o?'#26a69a':'#ef5350',h=3+(i*13%17);return `<g class="candle" style="animation-delay:${i*.035}s"><path d="M${x} ${y(Math.max(o,c)+2+i%3)}V${y(Math.min(o,c)-2-i%3)}" stroke="${col}" stroke-width=".8"/><rect x="${x-1.55}" y="${Math.min(y(o),y(c))}" width="3.1" height="${Math.max(1.4,Math.abs(y(o)-y(c)))}" fill="${col}"/></g><rect x="${x-1.55}" y="${170-h}" width="3.1" height="${h}" fill="${col}" opacity=".4"/>`}).join('')}<path d="M0 ${y(4162)}H130" stroke="#26a69a" stroke-dasharray="2 2" stroke-width=".7"/><rect x="130" y="${y(4162)-5}" width="36" height="10" fill="#16877f"/><text x="148" y="${y(4162)+2}" text-anchor="middle" fill="white" font-size="6">4162.00</text><g fill="#8494ac" font-size="6"><text x="4" y="181">08:00</text><text x="47" y="181">12:00</text><text x="92" y="181">16:00</text></g></svg></div>`}
 function analysis(){return `<div class="panel" style="text-align:center"><svg viewBox="0 0 140 60" width="100%"><g fill="none" stroke="#38577f" stroke-width=".6"><path d="M10 8H130V52H10ZM10 23H130M10 38H130M40 8V52M70 8V52M100 8V52"/><circle cx="70" cy="30" r="22"/><circle cx="70" cy="30" r="12"/></g><g fill="#69aaff"><circle cx="44" cy="25" r="2"/><circle cx="86" cy="42" r="3"/><circle cx="104" cy="19" r="2"/></g><path class="scan" d="M10 8H130" stroke="#69aaff" stroke-width="1.5"/></svg><div style="font-size:8px;color:#8abaff">MARKET RESEARCH</div></div>${[['01','Market Context','USD · CPI · Fed policy'],['02','Technical Levels','Example: 4,125 / 4,165'],['03','Confirmation','Structure · candle close']].map((a,i)=>`<div class="panel reveal" style="display:flex;gap:7px;align-items:center;animation-delay:${.2+i*.18}s"><span style="font-size:10px;color:#69aaff">${a[0]}</span><div><b style="font-size:9px">${a[1]}</b><div style="font-size:7px;color:#9cb0ce;margin-top:3px">${a[2]}</div></div></div>`).join('')}`}
 function risk(){return `<div style="text-align:center"><svg viewBox="0 0 120 88" width="95"><path class="shield" d="M60 7L88 19V44Q88 65 60 80Q32 65 32 44V19Z" fill="#183254" stroke="#78b2ff" stroke-width="1.7"/><path class="shield" d="M47 43L56 52L74 33" fill="none" stroke="#9dcbff" stroke-width="3" stroke-linecap="round"/></svg><div style="font-size:10px;color:#b4d4ff;margin-bottom:10px">Risk comes first.</div></div><div class="panel"><div style="font-size:8px;color:#8da5c6">EXAMPLE: $1,000 ACCOUNT · $10 RISK</div><div style="display:flex;justify-content:space-between;margin:7px 0;font-size:10px"><span style="color:#ef858a">1R Risk</span><span style="color:#62d6aa">2R Target</span></div><div style="display:flex;gap:3px;height:6px"><div class="riskbar" style="width:33%;background:#e56b78;border-radius:3px"></div><div class="riskbar" style="width:67%;background:#39b68a;border-radius:3px"></div></div></div>${['Define your stop-loss','Understand potential losses','No guaranteed returns'].map((s,i)=>`<div class="reveal" style="font-size:8px;padding:6px 3px;color:#a9bdd8;animation-delay:${.4+i*.13}s">✓ &nbsp;${s}</div>`).join('')}`}
 function chat(){return `<div class="wa"><div style="background:#202c33;padding:7px;font-size:10px">‹ &nbsp; WhatsApp-style support &nbsp; ⋮</div><div style="text-align:center;font-size:7px;color:#aab9bd;margin:7px">Today · Demo chat</div><div class="bubble out" style="animation-delay:0s">How do I identify support on gold?<small>10:24 <span style="color:#53bdeb">✓✓</span></small></div><div class="bubble in" style="animation-delay:.35s">Start with previous session lows and price reactions.<small>10:25</small></div><div class="bubble out" style="animation-delay:.7s">Should I enter immediately?<small>10:26 <span style="color:#53bdeb">✓✓</span></small></div><div class="bubble in" style="animation-delay:1.1s">Look for confirmation and define risk first.<small>10:26</small></div><div class="typing"><span></span><span style="animation-delay:.2s"></span><span style="animation-delay:.4s"></span></div><div style="background:#202c33;border-radius:15px;padding:6px;color:#8696a0;font-size:8px">☺ &nbsp; Message &nbsp; ◉</div></div>`}
-const $=id=>document.getElementById(id),cards=$('cards'),dots=$('dots'),mobile=()=>matchMedia('(max-width:650px)').matches;cards.innerHTML=data.map(d=>`<button class="card"><div class="ic"><svg viewBox="0 0 24 24">${d[2]}</svg></div><div><h3>${d[0]}</h3><p>${d[1]}</p></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>`).join('');dots.innerHTML=data.map(d=>`<button class="dot" aria-label="Select ${d[0]}"><span></span></button>`).join('');let active=-1,locked=false,timer,unlock;function show(i,move=true){restartAuto();const glass=document.querySelector(".glass");glass.classList.add("reset-sweep");void glass.offsetWidth;glass.classList.remove("reset-sweep");if(i!==active){active=i;let d=data[i];[cards,dots].forEach(parent=>[...parent.children].forEach((e,j)=>{e.classList.toggle('active',j===i);e.setAttribute('aria-pressed',String(j===i))}));$('status').textContent=d[5];$('screen').innerHTML=`<div class="screen"><h2>${d[6]}</h2>${[chart,analysis,risk,chat][i]()}<div class="note">${i===0?'Simulated data · Not live':'Illustrative content'}</div></div>`;$('device').style.transform=`rotateY(${[-12,8,-8,0][i]}deg) rotateZ(${[-6,3,-3,5][i]}deg)`;$('floating').innerHTML=`<div class="floating"><div style="display:flex;align-items:center;gap:7px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#86b8ff" stroke-width="1.5">${d[2]}</svg><b style="font-size:10px">${d[3]}</b></div><div style="font-size:9px;color:#a7bbda;line-height:1.5;margin-top:6px">${d[4]}</div></div>`}if(mobile()&&move){locked=true;clearTimeout(unlock);cards.scrollTo({left:cards.children[i].offsetLeft-cards.children[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});unlock=setTimeout(()=>locked=false,650)}}[...cards.children].forEach((e,i)=>{e.onclick=()=>show(i);e.onpointermove=ev=>{let r=e.getBoundingClientRect();e.style.setProperty('--mx',(ev.clientX-r.left)+'px');e.style.setProperty('--my',(ev.clientY-r.top)+'px')}});[...dots.children].forEach((e,i)=>e.onclick=()=>show(i));cards.addEventListener('scroll',()=>{if(!mobile()||locked)return;clearTimeout(timer);timer=setTimeout(()=>{if(locked)return;let ds=[...cards.children].map(e=>Math.abs(e.offsetLeft-cards.children[0].offsetLeft-cards.scrollLeft));show(ds.indexOf(Math.min(...ds)),false)},90)},{passive:true});cards.addEventListener('touchstart',()=>{locked=false;clearTimeout(unlock)},{passive:true});let autoTimer;const reduced=matchMedia('(prefers-reduced-motion: reduce)');function restartAuto(){clearTimeout(autoTimer);if(!document.hidden&&!reduced.matches)autoTimer=setTimeout(()=>show((active+1)%data.length),3000)}document.addEventListener('visibilitychange',restartAuto);reduced.addEventListener('change',restartAuto);show(0);
+const $=id=>document.getElementById(id),cards=$('cards'),dots=$('dots'),mobile=()=>matchMedia('(max-width:650px)').matches;cards.innerHTML=data.map(d=>`<button class="card"><div class="ic"><svg viewBox="0 0 24 24">${d[2]}</svg></div><div><h3>${d[0]}</h3><p>${d[1]}</p></div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></span></button>`).join('');dots.innerHTML=data.map(d=>`<button class="dot" aria-label="Select ${d[0]}"><span></span></button>`).join('');let active=-1,locked=false,timer,unlock;function show(i,move=true){restartAuto();if(i!==active){active=i;let d=data[i];[cards,dots].forEach(parent=>[...parent.children].forEach((e,j)=>{e.classList.toggle('active',j===i);e.setAttribute('aria-pressed',String(j===i))}));$('status').textContent=d[5];$('screen').innerHTML=`<div class="screen"><h2>${d[6]}</h2>${[chart,analysis,risk,chat][i]()}<div class="note">${i===0?'Simulated data · Not live':'Illustrative content'}</div></div>`;$('device').style.transform=`rotateY(${[-12,8,-8,0][i]}deg) rotateZ(${[-6,3,-3,5][i]}deg)`;$('floating').innerHTML=`<div class="floating"><div style="display:flex;align-items:center;gap:7px"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="#86b8ff" stroke-width="1.5">${d[2]}</svg><b style="font-size:10px">${d[3]}</b></div><div style="font-size:9px;color:#a7bbda;line-height:1.5;margin-top:6px">${d[4]}</div></div>`}if(mobile()&&move){locked=true;clearTimeout(unlock);cards.scrollTo({left:cards.children[i].offsetLeft-cards.children[0].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});unlock=setTimeout(()=>locked=false,650)}}[...cards.children].forEach((e,i)=>{e.onclick=()=>show(i);e.onpointermove=ev=>{let r=e.getBoundingClientRect();e.style.setProperty('--mx',(ev.clientX-r.left)+'px');e.style.setProperty('--my',(ev.clientY-r.top)+'px')}});[...dots.children].forEach((e,i)=>e.onclick=()=>show(i));cards.addEventListener('scroll',()=>{if(!mobile()||locked)return;clearTimeout(timer);timer=setTimeout(()=>{if(locked)return;let ds=[...cards.children].map(e=>Math.abs(e.offsetLeft-cards.children[0].offsetLeft-cards.scrollLeft));show(ds.indexOf(Math.min(...ds)),false)},90)},{passive:true});cards.addEventListener('touchstart',()=>{locked=false;clearTimeout(unlock)},{passive:true});let autoTimer,demoVisible=!('IntersectionObserver'in window);const reduced=matchMedia('(prefers-reduced-motion: reduce)');function restartAuto(){clearTimeout(autoTimer);if(!document.hidden&&!reduced.matches&&demoVisible)autoTimer=setTimeout(()=>{if(window.TB_SCROLL_ACTIVE){restartAuto();return;}show((active+1)%data.length)},3000)}document.addEventListener('visibilitychange',restartAuto);reduced.addEventListener('change',restartAuto);if('IntersectionObserver'in window)new IntersectionObserver(entries=>{demoVisible=entries.some(entry=>entry.isIntersecting);restartAuto()},{rootMargin:'100px 0px'}).observe(document.querySelector('.scene'));show(0);
 
 },
 function(sectionDocument, listen, timeout, clearTimer, animationFrame, cancelFrame, observe, media){
@@ -298,8 +481,8 @@ const list=document.getElementById('months'),overview=document.getElementById('o
 const sparkline=s=>{const a=[0];s.forEach(v=>a.push(a[a.length-1]+v));const lo=Math.min(...a),hi=Math.max(...a),range=hi-lo||1;return a.map((v,j)=>`${(2+j*46/(a.length-1)).toFixed(1)},${(20-(v-lo)/range*16).toFixed(1)}`).join(' ')};
 list.innerHTML=data.map(([m,n,s],i)=>`<button class="month" type="button"><span>${m}</span><div class="track"><i style="width:${n/Math.max(...data.map(d=>d[1]))*100}%;animation-delay:${i*.1}s"></i></div><svg class="month-spark" viewBox="0 0 50 22" aria-hidden="true"><polyline points="${sparkline(s)}" fill="none" stroke="#9fc8f5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><strong>+${fmt(n)}</strong></button>`).join('');pagination.innerHTML=data.map(([m],i)=>`<button type="button" aria-label="Show ${m}" title="${m}"></button>`).join('');
 function render(i){active=i;elapsed=0;cancelAnimationFrame(frame);const [m,n,s]=data[i],wins=s.filter(x=>x>0).length,loss=s.filter(x=>x<0).length,acc=[0];s.forEach(x=>acc.push(acc.at(-1)+x));const lo=Math.min(...acc),hi=Math.max(...acc),range=hi-lo||1,y=x=>73-(x-lo)/range*60,pts=acc.map((x,j)=>`${30+j*270/s.length},${y(x)}`),sum=acc.at(-1);document.getElementById('monthBadge').textContent=m;[...list.children].forEach((e,j)=>{e.classList.toggle('active',j===i);e.setAttribute('aria-pressed',String(j===i))});[...pagination.children].forEach((e,j)=>{e.classList.toggle('active',j===i);e.setAttribute('aria-pressed',String(j===i))});overview.innerHTML=`<div class="metric reveal"><div><div class="muted">Reported pips</div><div class="total">+<span data-count="${n}">${fmt(n)}</span></div></div><div style="text-align:right"><div class="muted">Total signals</div><b style="font-size:21px">${s.length}</b></div></div><div class="stats"><div><small>Positive Signals</small><b><svg class="tb-performance-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M7 5h12v12"/></svg><span data-count="${wins}">${wins}</span></b></div><div><small>Losing Signals</small><b><svg class="tb-performance-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M7 19h12V7"/></svg><span data-count="${loss}">${loss}</span></b></div></div><div class="ratio"><i style="width:${wins/s.length*100}%;background:#39bd8c"></i><i style="width:${loss/s.length*100}%;background:#e36c7c"></i></div><div class="muted">Cumulative signal pips</div><svg class="chart" viewBox="0 0 310 90" role="img" aria-label="${m} cumulative listed signal pips"><defs><linearGradient id="compactArea" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#488fff" stop-opacity=".4"/><stop offset="1" stop-color="#488fff" stop-opacity="0"/></linearGradient></defs>${[0,.5,1].map(t=>`<path d="M30 ${73-t*60}H300" stroke="#293a50" stroke-dasharray="3 4"/><text x="25" y="${76-t*60}" text-anchor="end" style="font-size:8px">${Math.round(lo+t*range)}</text>`).join('')}<path class="area" d="M30 ${y(0)} L${pts.join(' L')} L300 ${y(0)}Z" fill="url(#compactArea)"/><polyline class="line" pathLength="1" points="${pts.join(' ')}" fill="none" stroke="#69aaff" stroke-width="2.2"/><circle cx="300" cy="${y(sum)}" r="3" fill="#b5d8ff"/><text x="30" y="87" style="font-size:8px">Start</text><text x="300" y="87" text-anchor="end" style="font-size:8px">Signal ${s.length}</text></svg>${sum!==n?`<div class="warn">Listed signals: ${fmt(sum)} pips. Reported total differs.</div>`:''}`;if(!reduced){let start=performance.now();function count(t){let q=Math.min(1,(t-start)/850);overview.querySelectorAll('[data-count]').forEach(e=>e.textContent=fmt(Math.round(+e.dataset.count*(1-(1-q)**3))));if(q<1)frame=requestAnimationFrame(count)}frame=requestAnimationFrame(count)}}
-function stop(){paused=true;elapsed=0}function select(i){if(i===active){elapsed=0;return}render(i)}
-[...list.children].forEach((e,i)=>e.onclick=()=>{stop();select(i)});[...pagination.children].forEach((e,i)=>e.onclick=()=>{stop();select(i)});new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting)}).observe(document.querySelector('.tb-section-main'));function tick(t){if(!paused&&!document.hidden&&visible){elapsed+=Math.min(t-last,100);if(elapsed>=3500)select((active+1)%data.length)}last=t;progress.style.width=Math.min(100,elapsed/35)+'%';requestAnimationFrame(tick)}render(0);requestAnimationFrame(tick);
+function stop(){paused=true;elapsed=0;progress.style.transform='scaleX(0)'}function select(i){if(i===active){elapsed=0;return}render(i)}
+[...list.children].forEach((e,i)=>e.onclick=()=>{stop();select(i)});[...pagination.children].forEach((e,i)=>e.onclick=()=>{stop();select(i)});new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting)}).observe(document.querySelector('.tb-section-main'));function tick(t){if(!paused&&!document.hidden&&visible&&!window.TB_SCROLL_ACTIVE){elapsed+=Math.min(t-last,100);if(elapsed>=3500)select((active+1)%data.length)}last=t;if(visible&&!paused)progress.style.transform='scaleX('+Math.min(1,elapsed/3500).toFixed(4)+')';requestAnimationFrame(tick)}render(0);requestAnimationFrame(tick);
 
 const photos=["assets/reports/signal-report-1.webp", "assets/reports/signal-report-2.webp", "assets/reports/signal-report-3.webp", "assets/reports/signal-report-4.webp", "assets/reports/signal-report-5.webp", "assets/reports/signal-report-6.webp", "assets/reports/signal-report-7.webp"];
 document.getElementById("openReport").onclick=()=>{window.open(photos[data[active].sourceIndex],"_blank","noopener")};
@@ -315,18 +498,21 @@ function fill(id,ids,m){document.getElementById(id).innerHTML=ids.map(i=>card(i,
 fill('d1',[0,1,2,3],false);fill('d2',[4,5,6,7],false);fill('p1',[0,1],true);fill('p2',[2,3],true);fill('p3',[4,5],true);fill('p4',[6,7],true);
 const ds=[...document.querySelectorAll('#desktop .card')],ps=[...document.querySelectorAll('#phone .card')];let da=0,pa=0,de=false,pe=false,dt,pt,dh=null,ph=null,dp=0,pp=0,visible=true;
 function draw(cards,i){cards.forEach(c=>{c.setAttribute('aria-pressed',String(+c.dataset.i===i));let a=+c.dataset.i;c.classList.toggle('active',a===i);c.classList.toggle('inactive',a!==i)})}
-function schedule(mode){let d=mode==='d',timer=d?dt:pt,hover=d?dh:ph,pause=d?dp:pp;clearTimeout(timer);if(document.hidden||!visible||hover!==null||matchMedia('(prefers-reduced-motion:reduce)').matches)return;timer=setTimeout(()=>{if(d){da=(da+1)%(de?8:4);draw(ds,da)}else{pa=(pa+1)%(pe?8:4);draw(ps,pa)}schedule(mode)},Math.max(4000,pause-Date.now()));if(d)dt=timer;else pt=timer}
+function schedule(mode){let d=mode==='d',timer=d?dt:pt,hover=d?dh:ph,pause=d?dp:pp;clearTimeout(timer);if((d&&matchMedia('(max-width:650px)').matches)||(!d&&!matchMedia('(max-width:650px)').matches))return;if(document.hidden||!visible||hover!==null||matchMedia('(prefers-reduced-motion:reduce)').matches)return;timer=setTimeout(()=>{if(d){da=(da+1)%(de?8:4);draw(ds,da)}else{pa=(pa+1)%(pe?8:4);draw(ps,pa)}schedule(mode)},Math.max(4000,pause-Date.now()));if(d)dt=timer;else pt=timer}
 function choose(mode,i){if(mode==='d'){da=i;dp=Date.now()+8000;draw(ds,da)}else{pa=i;pp=Date.now()+8000;draw(ps,pa)}document.getElementById('hint').textContent='PAUSED TO READ · RESUMES AUTOMATICALLY';schedule(mode)}
 ds.forEach(c=>{let i=+c.dataset.i;c.onclick=()=>choose('d',i);c.onpointerenter=e=>{if(e.pointerType==='mouse'){dh=i;da=i;draw(ds,da);schedule('d')}};c.onpointerleave=e=>{if(e.pointerType==='mouse'){dh=null;schedule('d')}}});
 ps.forEach(c=>{let i=+c.dataset.i;c.onclick=()=>choose('p',i);c.onpointerenter=e=>{if(e.pointerType==='mouse'){ph=i;pa=i;draw(ps,pa);schedule('p')}};c.onpointerleave=e=>{if(e.pointerType==='mouse'){ph=null;schedule('p')}}});
 document.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;let c=e.target.closest('.card');if(!c)return;let b=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-b.left+'px');c.style.setProperty('--my',e.clientY-b.top+'px')});
-function expand(d){if(d){de=!de;document.getElementById('desktop').classList.toggle('expanded',de);document.getElementById('dm').textContent=de?'SHOW LESS ↑':'SHOW MORE ↓';document.getElementById('dc').textContent=`Showing ${de?8:4} of 8 experiences`;if(!de&&da>3)da=0;draw(ds,da);schedule('d')}else{pe=!pe;document.getElementById('phone').classList.toggle('expanded',pe);document.getElementById('pm').textContent=pe?'SHOW LESS ↑':'SHOW MORE ↓';document.getElementById('pc').textContent=`Showing ${pe?8:4} of 8 experiences`;if(!pe&&pa>3)pa=0;draw(ps,pa);schedule('p')}}
+function expand(d){
+ // Explicit expansion is immediate; viewport entrance delays apply only to initial cards.
+ for(const card of (d?ds:ps))if(Number(card.dataset.i)>=4){
+  card.dataset.feedbackEntered='true';card.classList.remove('tb-feedback-pending','tb-feedback-entering');card.inert=false;
+ }
+ if(d){de=!de;document.getElementById('desktop').classList.toggle('expanded',de);document.getElementById('dm').textContent=de?'SHOW LESS ↑':'SHOW MORE ↓';if(!de&&da>3)da=0;draw(ds,da);schedule('d')}else{pe=!pe;document.getElementById('phone').classList.toggle('expanded',pe);document.getElementById('pm').textContent=pe?'SHOW LESS ↑':'SHOW MORE ↓';if(!pe&&pa>3)pa=0;draw(ps,pa);schedule('p')}}
 document.getElementById('dm').onclick=()=>expand(true);document.getElementById('pm').onclick=()=>expand(false);
-document.addEventListener('visibilitychange',()=>{schedule('d');schedule('p')});
+document.addEventListener('visibilitychange',()=>{schedule('d');schedule('p')});matchMedia('(max-width:650px)').addEventListener('change',()=>{schedule('d');schedule('p')});
 if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isIntersecting;schedule('d');schedule('p')}).observe(document.getElementById('app'));
 [...ds,...ps].forEach(c=>{c.tabIndex=0;c.setAttribute('role','button');c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();c.click()}})});draw(ds,da);draw(ps,pa);schedule('d');schedule('p');
-})();
-
 
 // Run after the existing eight feedback cards are created in each responsive layout.
 (() => {
@@ -340,11 +526,12 @@ if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isI
  const entrance=new IntersectionObserver(entries=>{
   for(const entry of entries){
    if(!entry.isIntersecting)continue;
+   if(entry.target.dataset.feedbackEntered==='true'){entrance.unobserve(entry.target);continue;}
    const card=entry.target;entrance.unobserve(card);
    card.classList.remove('tb-feedback-pending');
    card.classList.add('tb-feedback-entering');
   }
- },{threshold:.12,rootMargin:'0px 0px -16px 0px'});
+ },{threshold:.01,rootMargin:'0px 0px 64px 0px'});
  cards.forEach(card=>{
   card.style.setProperty('--tb-feedback-delay',Number(card.dataset.i)*100+'ms');
   card.classList.add('tb-feedback-pending');card.inert=true;
@@ -355,6 +542,8 @@ if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isI
  reduced.addEventListener('change',event=>{
   if(event.matches){entrance.disconnect();cards.forEach(finish);}
  });
+})();
+
 })();
 
 }];
@@ -372,6 +561,7 @@ class TradingBoostSection extends HTMLElement{
   const observe=function(fn,options){const observer=new window.IntersectionObserver(fn,options);observers.push(observer);return observer};
   const media=query=>{const result=window.matchMedia(query);return new Proxy(result,{get:(m,k)=>k==='addEventListener'?(type,fn)=>m.addEventListener(type,fn,{signal:abort.signal}):typeof m[k]==='function'?m[k].bind(m):m[k]})};
   const sectionDocument={getElementById:id=>root.getElementById(id),querySelector:s=>root.querySelector(s),querySelectorAll:s=>root.querySelectorAll(s),get hidden(){return window.document.hidden},documentElement:window.document.documentElement,addEventListener:(type,fn,options={})=>(type==='pointermove'?root:window.document).addEventListener(type,fn,{...options,signal:abort.signal})};
+  if('IntersectionObserver'in window){const motionObserver=new observe(entries=>{for(const entry of entries)this.classList.toggle('tb-offscreen',!entry.isIntersecting)},{rootMargin:'160px 0px'});motionObserver.observe(this);}
   let stopTranslation=()=>{};
   this._cleanup=()=>{alive=false;abort.abort();timers.forEach(window.clearTimeout);frames.forEach(window.cancelAnimationFrame);observers.forEach(o=>o.disconnect());stopTranslation()};
   setups[index](sectionDocument,listen,timeout,clearTimer,animationFrame,cancelFrame,observe,media);

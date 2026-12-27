@@ -2,6 +2,23 @@
 window.TB_TRANSLATE_HOME_SECTION = root => {
   if (document.documentElement.lang !== 'ar') return () => {};
   const copy = {
+    "OUR PERFORMANCE":"أداؤنا",
+    "Results That Speak.":"نتائج تتحدث عن نفسها.",
+    "Explore our monthly gold trading results, key statistics, and original reports.":"استكشف نتائج تداول الذهب الشهرية وأبرز الإحصاءات والتقارير الأصلية.",
+    "Past performance does not guarantee future results.":"الأداء السابق لا يضمن النتائج المستقبلية.",
+    "Reported signal results are not independently verified account returns. April, October and November totals require reconciliation.":"نتائج الإشارات المعلنة ليست عوائد حسابات تم التحقق منها بشكل مستقل. تحتاج إجماليات أبريل وأكتوبر ونوفمبر إلى مطابقة.",
+    "CLIENT EXPERIENCES":"تجارب العملاء",
+    "Their Results. Their Feedback.":"نتائجهم. آراؤهم.",
+    "Explore real trading outcomes and firsthand experiences shared by our clients.":"استكشف نتائج تداول فعلية وتجارب مباشرة يشاركها عملاؤنا.",
+    "WHY TRADING BOOST":"لماذا تريدينغ بوست",
+    "A Different Standard.":"معيار مختلف.",
+    "Built on expertise, transparency, and a disciplined approach to gold trading.":"قائم على الخبرة والشفافية ونهج منضبط في تداول الذهب.",
+    "Specialized knowledge and dedicated focus on XAUUSD.":"معرفة متخصصة وتركيز مكرّس على XAUUSD.",
+    "Understand the reasoning behind every trading opportunity.":"افهم الأسباب والتحليلات وراء كل فرصة تداول.",
+    "Transparent Performance":"أداء بشفافية",
+    "Real monthly results with access to original reports.":"نتائج شهرية فعلية مع إمكانية الاطّلاع على التقارير الأصلية.",
+    "Personalized Guidance":"توجيه شخصي",
+    "Direct support tailored to your trading journey.":"دعم مباشر مصمّم ليناسب رحلتك في التداول.",
     "HOW WE HELP":"كيف نساعدك",
     "Beyond the Charts.":"ما وراء الرسوم البيانية.",
     "Combining knowledge, analysis, and guidance at every stage of your trading journey.":"نجمع بين المعرفة والتحليل والتوجيه في كل مرحلة من رحلتك في التداول.",

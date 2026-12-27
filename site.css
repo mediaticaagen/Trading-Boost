@@ -151,12 +151,12 @@ body::before{content:none;display:none;background:none}
 
 /* One viewport-fixed icon follows the page; no separate footer background icon. */
 #app{position:relative;isolation:isolate}.page-brand-art{position:fixed;z-index:-1;pointer-events:none;user-select:none;width:min(49vw,620px);aspect-ratio:1;right:-1%;top:18vh;opacity:.3;transform:translateX(var(--brand-x,0vw)) scale(var(--brand-scale,1)) rotate(var(--brand-turn,-4deg));transform-origin:center;will-change:transform}
-.page-brand-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 25px rgba(55,129,252,.32));animation:brand-float 10s ease-in-out infinite}
+.page-brand-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 25px rgba(55,129,252,.32));animation:none}
 .hero-brand-art,.footer-brand-art{display:none!important}.tb-footer{background:transparent}
 @media(max-width:900px){.header .brand{flex:0 1 145px;width:145px;max-width:145px}.header .brand-logo{width:145px}}
 @media(max-width:500px){.header .brand{flex-basis:135px;width:135px;max-width:135px}.header .brand-logo{width:135px}.page-brand-art{width:350px;right:-145px;top:30vh;opacity:.23}}
 @media(max-width:370px){.header .brand{flex-basis:125px;width:125px;max-width:125px}.header .brand-logo{width:125px}}
-@media(prefers-reduced-motion:reduce){.page-brand-art{will-change:auto;transform:none!important}.page-brand-art img{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.page-brand-art{will-change:auto}.page-brand-art img{animation:none!important}}
 
 /* Matching hero CTAs, larger mobile language control, navy-glass secondary actions. */
 .hero .actions>.pill{width:220px;min-width:220px;min-height:50px;padding:14px 20px;box-sizing:border-box;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;text-align:center}
@@ -299,13 +299,13 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
 /* Shared scrolling scene settles beneath the footer content. */
 .page-background-scene{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;user-select:none;isolation:isolate;clip-path:none;-webkit-clip-path:none}
 .page-background-scene>.page-brand-art{position:absolute;z-index:1;left:0;right:auto;top:0;width:min(54vw,690px);max-width:none;aspect-ratio:1;opacity:var(--scene-art-opacity,.28);mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none;transform:translate3d(var(--scene-x,76vw),var(--scene-y,52vh),0) translate(-50%,-50%) perspective(1000px) rotateY(var(--scene-tilt,0deg)) rotateZ(var(--scene-turn,-4deg)) scale(var(--scene-scale,1));transform-origin:center;will-change:transform}
-.page-background-scene>.page-brand-art img{display:block;width:100%;height:100%;object-fit:contain;filter:none;animation:tb-logo-hover 5.5s ease-in-out infinite}
+.page-background-scene>.page-brand-art img{display:block;width:100%;height:100%;object-fit:contain;filter:none;animation:none}
 .page-background-scene>.tb-hero-candles{position:absolute;z-index:0;left:-5vw;right:auto;top:calc(var(--scene-y,52vh) - 150px);bottom:auto;width:110vw;max-width:none;min-width:0;padding:30px 0;margin:0;opacity:.16;color:#3781fc}
 .page-background-scene>.tb-hero-candles .tb-hero-candles__chart{width:100%;height:300px}
 @keyframes tb-logo-hover{0%,100%{transform:translate3d(0,0,0) rotateZ(0)}50%{transform:translate3d(0,-8px,0) rotateZ(.65deg)}}
 @media(max-width:900px){.page-background-scene>.page-brand-art{width:min(76vw,570px);opacity:var(--scene-art-opacity,.2)}}
 @media(max-width:650px){.page-background-scene>.page-brand-art{width:min(116vw,480px);opacity:var(--scene-art-opacity,.18)}.page-background-scene>.tb-hero-candles{left:-12vw;width:124vw;top:calc(var(--scene-y,52vh) - 110px);opacity:.12}.page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:220px}}
-@media(prefers-reduced-motion:reduce){.page-background-scene>.page-brand-art{will-change:auto;transform:translate3d(var(--scene-x,76vw),var(--scene-y,52vh),0) translate(-50%,-50%)!important}.page-background-scene>.page-brand-art img{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.page-background-scene>.page-brand-art{will-change:auto}.page-background-scene>.page-brand-art img{animation:none!important;transform:none!important}}
 
 /* Stop the extra bobbing once the logo settles behind the footer. */
 .page-background-scene.is-footer-docked>.page-brand-art img{animation-play-state:paused}
@@ -319,7 +319,7 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
 /* Phone background composition: contained logo and smaller lower-left candles. */
 @media(max-width:650px){
  .page-background-scene>.page-brand-art{width:min(84vw,360px);opacity:var(--scene-art-opacity,.14)}
- .page-background-scene>.page-brand-art img{animation-name:tb-logo-hover-phone}
+ .page-background-scene>.page-brand-art img{animation-name:none}
  .page-background-scene>.tb-hero-candles{left:4vw;right:auto;top:auto;bottom:calc(36px + env(safe-area-inset-bottom,0px));width:68vw;max-width:260px;height:190px;padding:20px 0;opacity:.14}
  .page-background-scene>.tb-hero-candles .tb-hero-candles__chart{height:120px;gap:3px}
 }
@@ -353,7 +353,7 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
 /* Centered, edge-to-edge candles; logo remains below with continuous idle motion. */
 .page-background-scene>.tb-hero-candles{left:20px;width:calc(100% - 40px);max-width:none;transform-origin:center;overflow:visible}
 .page-background-scene>.tb-hero-candles .tb-hero-candles__chart{direction:ltr;overflow:visible;gap:clamp(3px,.8vw,12px)}
-.page-background-scene>.page-brand-art img{--logo-idle-lift:10px;animation:tb-logo-idle 6s ease-in-out infinite;animation-play-state:running;transform-origin:center}
+.page-background-scene>.page-brand-art img{--logo-idle-lift:10px;animation:none;animation-play-state:running;transform-origin:center}
 .page-background-scene.is-footer-docked>.page-brand-art img{animation-play-state:running}
 @keyframes tb-logo-idle{
  0%,100%{transform:translate3d(0,0,0) rotate(-.6deg)}
@@ -417,7 +417,7 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
  -webkit-mask:url('assets/trading-boost-metallic-clean.svg') center/contain no-repeat;
  mask:url('assets/trading-boost-metallic-clean.svg') center/contain no-repeat;
  mask-mode:alpha;
- animation:tb-logo-idle 6s ease-in-out infinite;transform-origin:center;
+ animation:none;transform-origin:center;
 }
 .page-background-scene>.page-brand-art img{position:relative;z-index:1;opacity:var(--scene-art-opacity,.28)}
 @media(max-width:900px){.page-background-scene>.page-brand-art img{opacity:var(--scene-art-opacity,.2)}}
@@ -629,57 +629,384 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
 @media(max-width:650px){#faq>.tb-faq-tabs{gap:4px 17px;margin-bottom:22px}#faq>.tb-faq-tabs>[role=tab]{font-size:12px;padding:9px 0}}
 [dir=rtl] #faq>.tb-faq-tabs>[role=tab]{font-family:'Cairo',sans-serif}
 
-/* Active FAQ emphasis: brighten text and borders without changing glass fills or blur. */
-.tb-faq .faq-item.is-open{
- box-shadow:inset 0 0 0 1px rgba(117,169,224,.55),inset 0 1px 0 rgba(235,246,255,.12);
+/* Compact closing invitation on desktop and phone; preserve existing glass and buttons. */
+.closing .closing-card{max-width:800px;padding:40px 32px;margin-inline:auto}
+.closing .closing-card h2{font-size:clamp(26px,2.8vw,36px);line-height:1.3;margin-bottom:18px}
+.closing .closing-card p{font-size:14px;line-height:1.75;max-width:62ch}
+.closing .actions{margin-top:24px;gap:12px}
+.closing .actions .pill{min-width:0;min-height:42px;padding:11px 20px;font-size:13px;line-height:1.4}
+[dir=rtl] .closing .closing-card h2{line-height:1.5}
+@media(max-width:650px){
+ .closing .closing-card{max-width:480px;padding:28px 20px;border-radius:22px}
+ .closing .closing-card h2{font-size:24px;margin-bottom:14px}
+ .closing .closing-card p{font-size:13px;line-height:1.75;max-width:36ch}
+ .closing .actions{margin-top:20px;gap:10px;align-items:center}
+ .closing .actions .pill{padding:10px 17px;font-size:12px;min-height:42px;max-width:240px}
 }
-.tb-faq .faq-item.is-open .tb-faq-question{
- color:#f3f7ff;border-color:rgba(117,169,224,.55);
-}
-.tb-faq .faq-item.is-open .tb-faq-chevron{color:#b8d5ff}
-.tb-faq .tb-faq-grid:has(.faq-item.is-open) .tb-faq-answer-card{
- border-color:rgba(117,169,224,.55);
- box-shadow:inset 0 1px 0 rgba(235,246,255,.12),0 0 14px rgba(55,129,252,.09);
-}
-.tb-faq .tb-faq-grid:has(.faq-item.is-open) .tb-faq-answer-card .tb-faq-answer p,
-.tb-faq .faq-item.is-open .faq-inline-answer p{color:#e5effa}
-.tb-faq .tb-faq-grid:has(.faq-item.is-open) .tb-faq-answer-card .tb-faq-contact-numbers a,
-.tb-faq .faq-item.is-open .tb-faq-contact-numbers a{color:#c4dcff}
 
-/* Clearly visible FAQ selection; preserve every existing fill and backdrop blur. */
-#faq .faq-item.is-open{
- box-shadow:inset 0 0 0 2px rgba(126,182,255,.88),0 0 18px rgba(55,129,252,.18);
- animation:tb-faq-selected-glow .65s ease-out;
-}
-#faq .tb-faq-question:not([aria-pressed=true]):not([aria-expanded=true]){color:#8f9fb5}
-#faq .tb-faq-question[aria-pressed=true],#faq .tb-faq-question[aria-expanded=true]{
- color:#fff;font-weight:600;border-color:rgba(158,204,255,.9);
- box-shadow:inset 0 1px 0 rgba(235,246,255,.16);
-}
-#faq .tb-faq-question[aria-pressed=true] .tb-faq-chevron,
-#faq .tb-faq-question[aria-expanded=true] .tb-faq-chevron{color:#d2e7ff}
-#faq .tb-faq-answer-card{
- border-color:rgba(126,182,255,.88);
- box-shadow:inset 0 0 0 1px rgba(126,182,255,.3),0 0 20px rgba(55,129,252,.18);
- animation:tb-faq-selected-glow .65s ease-out;
-}
-#faq .tb-faq-answer-card .tb-faq-answer p,
-#faq .faq-item.is-open .faq-inline-answer p{color:#f1f7ff;font-weight:500}
-@keyframes tb-faq-selected-glow{
- from{box-shadow:inset 0 0 0 2px rgba(192,223,255,.98),0 0 28px rgba(55,129,252,.32)}
- to{box-shadow:inset 0 0 0 1px rgba(126,182,255,.6),0 0 18px rgba(55,129,252,.18)}
-}
-@media(prefers-reduced-motion:reduce){#faq .faq-item.is-open,#faq .tb-faq-answer-card{animation:none}}
-
-/* Selected FAQ surfaces use the feedback section's exact active-card palette. */
+/* FAQ active surfaces share the feedback cards' exact fill, border and shadow. */
+#faq .faq-item{border:1px solid transparent}
 #faq .faq-item.is-open,#faq .tb-faq-answer-card{
+ position:relative;isolation:isolate;overflow:hidden;
  background:linear-gradient(135deg,rgba(55,129,252,.15),rgba(255,255,255,.025)),rgba(12,31,55,.72);
- border-color:rgba(115,169,255,.46);
+ border:1px solid rgba(115,169,255,.46);
+ box-shadow:inset 0 1px 0 rgba(230,241,255,.12),0 10px 30px rgba(0,0,0,.14);
+ animation:none;
 }
-#faq .faq-item.is-open .tb-faq-question{background:transparent;color:#edf0f7;border-color:rgba(115,169,255,.46)}
-#faq .tb-faq-answer-card .tb-faq-answer p,#faq .faq-item.is-open .faq-inline-answer p{color:#e5effa}
+#faq .faq-item.is-open::before,#faq .tb-faq-answer-card::before{
+ content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(180px circle at 50% 50%,rgba(55,129,252,.15),transparent 75%);
+}
+#faq .faq-item.is-open .tb-faq-question{
+ background:transparent;border:0;box-shadow:none;color:#edf0f7;animation:none;
+}
+#faq .tb-faq-answer-card .tb-faq-answer p,#faq .faq-item.is-open .faq-inline-answer p{color:#e5effa;font-weight:400}
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  #faq .faq-item.is-open,#faq .tb-faq-answer-card{
   background:linear-gradient(135deg,rgba(55,129,252,.15),rgba(255,255,255,.025)),rgba(12,31,55,.5);
+  -webkit-backdrop-filter:blur(24px) saturate(115%);backdrop-filter:blur(24px) saturate(115%);
  }
 }
+@media(max-width:650px){#faq .faq-item.is-open,#faq .tb-faq-answer-card{-webkit-backdrop-filter:blur(14px) saturate(110%);backdrop-filter:blur(14px) saturate(110%)}}
+/* Explicit targets prevent generic glass button rules from overriding the approved blue. */
+#header .mobile-actions>.pill.white,#header .controls>.pill.start,
+#main .account-card>.account-button{
+ background:var(--tb-action-glass);background-color:#2b71d4;color:#fff;
+ border:1px solid rgba(155,203,255,.62);
+ -webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);
+ box-shadow:inset 0 1px 0 rgba(235,246,255,.27),0 4px 14px rgba(13,42,89,.16);
+ border-radius:999px;
+}
+#header .mobile-actions>.pill.white:hover,#header .controls>.pill.start:hover,
+#main .account-card>.account-button:hover{background:var(--tb-action-glass-hover);background-color:#337fdf;color:#fff}
+
+#faq .faq-item.is-open,#faq .tb-faq-answer-card{border-radius:14px}
+@media(max-width:650px){#faq .faq-item.is-open,#faq .tb-faq-answer-card{border-radius:13px}}
+
+/* Wizard primary actions use the approved blue on every step. */
+#connect-dialog #contact-next{
+ background:var(--tb-action-glass);background-color:#2b71d4;color:#fff;
+ border:1px solid rgba(155,203,255,.62);border-radius:999px;
+ -webkit-backdrop-filter:blur(16px) saturate(120%);backdrop-filter:blur(16px) saturate(120%);
+ box-shadow:inset 0 1px 0 rgba(235,246,255,.27),0 4px 14px rgba(13,42,89,.16);
+}
+#connect-dialog #contact-next:hover{background:var(--tb-action-glass-hover);background-color:#337fdf;color:#fff}
+#contact-helper:empty{display:none}
+#contact-fields .experience-intro{font-size:14px;line-height:1.65;color:#adb7c9;margin:0 0 18px;text-align:start}
+#contact-fields .experience-options{display:grid;gap:10px;border:0;min-width:0;margin:0;padding:0}
+#contact-fields .experience-legend{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#contact-fields .experience-option{display:block;position:relative;margin:0;cursor:pointer}
+#contact-fields .experience-radio{position:absolute;width:1px;min-width:0;height:1px;min-height:0;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0}
+#contact-fields .experience-card{
+ display:flex;flex-direction:column;gap:5px;padding:15px 17px;text-align:start;
+ border:1px solid rgba(210,227,255,.18);border-radius:14px;
+ background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.01)),rgba(10,23,42,.48);
+ -webkit-backdrop-filter:blur(14px) saturate(110%);backdrop-filter:blur(14px) saturate(110%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045);transition:border-color .2s,box-shadow .2s;
+}
+#contact-fields .experience-card strong{font-size:16px;font-weight:600;line-height:1.35;color:#edf0f7}
+#contact-fields .experience-card>span{font-size:13px;line-height:1.55;color:#adb7c9}
+#contact-fields .experience-option:hover .experience-card,#contact-fields .experience-radio:checked+.experience-card{
+ border-color:rgba(115,169,255,.7);box-shadow:inset 0 0 0 1px rgba(55,129,252,.22),inset 0 1px 0 rgba(230,241,255,.1);
+}
+#contact-fields .experience-radio:focus-visible+.experience-card{outline:2px solid #91c7ff;outline-offset:3px}
+#contact-fields .experience-options[aria-invalid=true] .experience-card{border-color:#ffb0b8}
+@media(max-width:650px){
+ #contact-fields .experience-intro{font-size:13px;margin-bottom:14px}
+ #contact-fields .experience-card{padding:13px 15px}
+ #contact-fields .experience-card strong{font-size:15px}
+ #contact-fields .experience-card>span{font-size:12px}
+}
+
+/* Selected experience uses the same active surface as FAQ and feedback. */
+#contact-fields .experience-radio:checked+.experience-card{
+ background:linear-gradient(135deg,rgba(55,129,252,.15),rgba(255,255,255,.025)),rgba(12,31,55,.72);
+ border-color:rgba(115,169,255,.46);
+ box-shadow:inset 0 1px 0 rgba(230,241,255,.12),0 10px 30px rgba(0,0,0,.14);
+ position:relative;isolation:isolate;overflow:hidden;
+}
+#contact-fields .experience-radio:checked+.experience-card::before{
+ content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(180px circle at 50% 50%,rgba(55,129,252,.15),transparent 75%);
+}
+#contact-fields .experience-radio:checked+.experience-card strong{color:#edf0f7}
+#contact-fields .experience-radio:checked+.experience-card>span{color:#e5effa}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #contact-fields .experience-radio:checked+.experience-card{
+  background:linear-gradient(135deg,rgba(55,129,252,.15),rgba(255,255,255,.025)),rgba(12,31,55,.5);
+ }
+}
+
+/* Academy badge dot uses the existing Trading Boost blue in both languages. */
+.hero .hero-academy-badge::before{background:var(--blue,#3781fc)}
+
+/* Gentle compositor-friendly entrances; keep frosted card surfaces stable. */
+.reveal{transform:translate3d(0,10px,0);transition:opacity .65s ease-out,transform .75s cubic-bezier(.22,1,.36,1);transition-delay:var(--reveal-delay,0ms)}
+.reveal.is-visible{transform:translate3d(0,0,0)}
+@media(prefers-reduced-motion:reduce){.reveal{transform:none;transition:none}}
+
+/* Plus Jakarta Sans is the English site font; keep Cairo for Arabic glyphs and language controls. */
+:root{--tb-font-en:'Plus Jakarta Sans',sans-serif;--tb-font-ar:'Cairo',sans-serif}
+body{font-family:var(--tb-font-en)}
+html[dir=ltr] .tb-faq,html[dir=ltr] .tb-footer,
+html[dir=ltr] button,html[dir=ltr] input,html[dir=ltr] select,html[dir=ltr] textarea,
+html[dir=ltr] #contact-fields input,html[dir=ltr] #contact-fields select{font-family:var(--tb-font-en)}
+html[dir=rtl] body{font-family:var(--tb-font-ar)}
+html[dir=ltr] .contact-language,html .header .controls>.language[lang=ar]{font-family:var(--tb-font-ar)}
+html .header .controls>.language[lang=en]{font-family:var(--tb-font-en)}
+
+/* A modest increase to the hero headline and supporting copy. */
+@media(min-width:901px){
+ .hero .content h1{font-size:clamp(50px,5.5vw,80px)}
+ .hero .content>p{font-size:20px}
+}
+@media(min-width:901px) and (max-height:800px){
+ .hero .content h1{font-size:clamp(46px,5.1vw,68px)}
+ .hero .content>p{font-size:17px}
+}
+@media(min-width:651px) and (max-width:900px){
+ .hero .content h1{font-size:clamp(38px,5.6vw,51px)}
+ .hero .content>p{font-size:18px}
+}
+@media(max-width:650px){
+ .hero .content h1{font-size:clamp(30px,8vw,36px)}
+ .hero .content>p{font-size:14px}
+}
+
+/* Tutorial redesign: a vertical sequence of focused lesson cards. */
+#account-guide{max-width:1120px}
+#account-guide .guide-intro{max-width:720px;margin:0 auto 36px}
+#account-guide .guide-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:840px;margin-inline:auto}
+#account-guide .guide-lesson{padding:24px;border-radius:20px;min-width:0}
+#account-guide .guide-lesson-header{display:flex;align-items:flex-start;gap:16px;text-align:start}
+#account-guide .guide-lesson-number{
+ display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;
+ border-radius:13px;background:var(--tb-action-glass);color:#fff;
+ border:1px solid rgba(155,203,255,.32);font-size:15px;font-weight:600;line-height:1;
+}
+#account-guide .guide-lesson-copy{min-width:0;flex:1}
+#account-guide .guide-step{display:block;font-size:10px;line-height:1.4;letter-spacing:.1em;color:#91a9ca;margin:1px 0 6px}
+#account-guide .guide-lesson h3{font-size:20px;font-weight:600;line-height:1.35;letter-spacing:-.02em;margin:0 0 8px}
+#account-guide .guide-lesson p{font-size:14px;line-height:1.65;max-width:60ch;margin:0;color:#adb7c9}
+#account-guide .video-slot{position:relative;width:100%;aspect-ratio:16/9;margin-top:22px;border-radius:14px;overflow:hidden;padding:0;min-height:0}
+#account-guide .video-slot::before{
+ content:'';position:absolute;inset:0;pointer-events:none;opacity:.45;
+ background-image:linear-gradient(rgba(136,178,236,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(136,178,236,.055) 1px,transparent 1px);
+ background-size:48px 48px;
+}
+#account-guide .play-tutorial{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;width:100%;height:100%;min-height:0;padding:20px;background:transparent;color:#edf3ff}
+#account-guide .guide-video-badge{position:absolute;top:14px;inset-inline-start:14px;padding:6px 10px;border:1px solid rgba(210,227,255,.12);border-radius:7px;background:rgba(8,20,38,.62);font-size:11px;line-height:1.4;color:#b7cbe5}
+#account-guide .guide-play-circle{
+ display:grid;place-items:center;width:64px;height:64px;border-radius:50%;
+ background:var(--tb-action-glass);border:1px solid rgba(155,203,255,.45);
+ -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+ box-shadow:inset 0 1px 0 rgba(235,246,255,.2),0 8px 20px rgba(0,0,0,.16);
+ transition:transform .25s cubic-bezier(.22,1,.36,1),border-color .25s;
+}
+#account-guide .guide-play-circle svg{display:block;width:26px;height:26px;fill:#f3f8ff;transform:translateX(1px)}
+#account-guide .guide-play-caption{font-size:13px;font-weight:500;line-height:1.4;color:#c0d0e5}
+#account-guide .play-tutorial:hover .guide-play-circle{transform:translateY(-2px);border-color:rgba(185,219,255,.7)}
+#account-guide .play-tutorial:focus-visible{outline:2px solid #91c7ff;outline-offset:-5px;border-radius:inherit}
+#account-guide .video-slot video{position:relative;z-index:2;width:100%;height:100%;object-fit:contain;aspect-ratio:16/9}
+#account-guide .video-slot:has(video)::before{display:none}
+#account-guide .notice{max-width:840px;margin:28px auto 0;padding:20px 24px;border-radius:16px}
+#account-guide .notice p{font-size:13px;line-height:1.8}
+[dir=rtl] #account-guide .guide-step,[dir=rtl] #account-guide .guide-lesson h3{letter-spacing:0}
+@media(max-width:650px){
+ #account-guide .guide-intro{margin-bottom:26px}
+ #account-guide .guide-grid{gap:20px}
+ #account-guide .guide-lesson{padding:16px;border-radius:18px}
+ #account-guide .guide-lesson-header{gap:12px}
+ #account-guide .guide-lesson-number{flex-basis:36px;width:36px;height:36px;border-radius:11px;font-size:13px}
+ #account-guide .guide-step{font-size:9px;margin-bottom:5px}
+ #account-guide .guide-lesson h3{font-size:17px;margin-bottom:7px}
+ #account-guide .guide-lesson p{font-size:12.5px;line-height:1.7}
+ #account-guide .video-slot{margin-top:16px;border-radius:12px}
+ #account-guide .guide-play-circle{width:52px;height:52px}
+ #account-guide .guide-play-circle svg{width:23px;height:23px}
+ #account-guide .guide-video-badge{top:10px;inset-inline-start:10px;font-size:10px;padding:5px 8px}
+ #account-guide .guide-play-caption{font-size:12px}
+ #account-guide .notice{padding:18px;margin-top:22px}
+ #account-guide .notice p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#account-guide .guide-play-circle{transition:none}#account-guide .play-tutorial:hover .guide-play-circle{transform:none}}
+
+/* Portrait video screens, not a vertical stack of landscape players. */
+#account-guide .guide-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1040px;align-items:stretch}
+#account-guide .guide-lesson{display:flex;flex-direction:column;padding:18px;border-radius:22px}
+#account-guide .guide-lesson-header{gap:10px;margin-bottom:18px}
+#account-guide .guide-lesson-number{flex-basis:32px;width:32px;height:32px;border-radius:10px;font-size:12px}
+#account-guide .guide-lesson h3{font-size:17px;line-height:1.4}
+#account-guide .guide-lesson p{font-size:12px;line-height:1.7}
+#account-guide .video-slot{aspect-ratio:9/16;width:100%;max-width:280px;margin:0 auto;min-height:0;border-radius:24px;flex:none}
+#account-guide .play-tutorial{gap:0}
+#account-guide .guide-original-play{font-size:42px!important;line-height:1;color:#dcecff!important;font-weight:400;display:block}
+#account-guide .video-slot video{aspect-ratio:9/16;object-fit:contain;background:transparent}
+#account-guide .notice{max-width:1040px}
+@media(max-width:900px){
+ #account-guide .guide-grid{grid-template-columns:minmax(0,1fr);max-width:380px;gap:24px}
+ #account-guide .guide-lesson{padding:20px}
+ #account-guide .guide-lesson h3{font-size:18px}
+ #account-guide .guide-lesson p{font-size:13px}
+ #account-guide .video-slot{max-width:260px}
+}
+@media(max-width:650px){
+ #account-guide .guide-grid{max-width:340px;gap:22px}
+ #account-guide .guide-lesson{padding:18px}
+ #account-guide .guide-lesson h3{font-size:17px}
+ #account-guide .video-slot{max-width:240px;border-radius:22px}
+}
+
+/* Reference tutorial layout, using the site's existing glass surfaces and page background. */
+#account-guide{max-width:1120px}
+#account-guide .guide-intro{max-width:700px;margin:0 auto 40px;text-align:center}
+#account-guide .guide-intro h2{font-size:clamp(26px,3.2vw,36px);line-height:1.25;margin-bottom:16px}
+#account-guide .guide-title-accent{background:linear-gradient(105deg,#edf0f7 0%,#edf0f7 40%,var(--blue,#3781fc) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#account-guide .guide-intro p{font-size:13px;line-height:1.8;max-width:65ch;margin-inline:auto}
+#account-guide .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:1040px;gap:22px;align-items:stretch}
+#account-guide .guide-lesson{display:flex;flex-direction:column;padding:20px 18px 18px;border-radius:22px}
+#account-guide .guide-lesson-header{display:block;text-align:center;margin:0 0 20px;min-height:128px}
+#account-guide .guide-lesson-copy{width:100%}
+#account-guide .guide-step-pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:5px 6px 5px 13px;margin-bottom:16px;border:1px solid rgba(210,227,255,.2);border-radius:999px;background:rgba(180,204,240,.075);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:11px;line-height:1;color:#e6eefb}
+#account-guide .guide-step-circle{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:var(--tb-action-glass);border:1px solid rgba(155,203,255,.36);color:#fff;font-size:11px;font-weight:600}
+#account-guide .guide-lesson h3{font-size:16px;line-height:1.4;margin:0 0 9px}
+#account-guide .guide-lesson p{font-size:12px;line-height:1.7;max-width:36ch;margin-inline:auto}
+#account-guide .video-slot{width:100%;max-width:none;aspect-ratio:1/1;margin:0;border-radius:16px;flex:none}
+#account-guide .play-tutorial{padding:0;gap:0}
+#account-guide .play-tutorial .guide-preview-art{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;pointer-events:none}
+#account-guide .guide-play-trigger{position:relative;z-index:1;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid rgba(205,230,255,.3);background:rgba(102,137,177,.32);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(235,246,255,.15);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+#account-guide .guide-original-play{font-size:31px!important;line-height:1;transform:translateX(1px)}
+#account-guide .play-tutorial:hover .guide-play-trigger{transform:scale(1.045)}
+#account-guide .video-slot video{aspect-ratio:1/1;object-fit:contain}
+#account-guide .guide-notice{max-width:1040px;padding:0;margin:26px auto 0;border-radius:16px}
+#account-guide .guide-notice>summary{display:flex;align-items:center;gap:10px;list-style:none;padding:17px 20px;cursor:pointer;font-size:13px;font-weight:600;color:#edf0f7}
+#account-guide .guide-notice>summary::-webkit-details-marker{display:none}
+#account-guide .guide-notice-icon{width:18px;height:18px;flex:0 0 18px;fill:none;stroke:#7eb1ff;stroke-width:1.6;stroke-linecap:round}
+#account-guide .guide-notice-chevron{margin-inline-start:auto;transition:transform .2s}
+#account-guide .guide-notice[open] .guide-notice-chevron{transform:rotate(180deg)}
+#account-guide .guide-notice>p{padding:0 20px 20px;margin:0;font-size:12px;line-height:1.8}
+@media(max-width:900px){
+ #account-guide .guide-grid{grid-template-columns:minmax(0,1fr);max-width:560px;gap:20px}
+ #account-guide .guide-lesson{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.7fr);align-items:center;gap:18px;padding:20px}
+ #account-guide .guide-lesson-header{min-height:0;margin:0;text-align:start}
+ #account-guide .guide-lesson p{margin-inline:0;max-width:none}
+ #account-guide .video-slot{aspect-ratio:9/16;max-width:180px;justify-self:end}
+ #account-guide .video-slot video{aspect-ratio:9/16}
+ #account-guide .guide-step-pill{margin-bottom:15px}
+ #account-guide .guide-notice{max-width:560px}
+}
+@media(max-width:650px){
+ #account-guide .guide-intro{margin-bottom:30px}
+ #account-guide .guide-intro h2{font-size:26px}
+ #account-guide .guide-intro p{font-size:13px}
+ #account-guide .guide-lesson{grid-template-columns:minmax(0,1fr) minmax(96px,.7fr);gap:14px;padding:16px;border-radius:20px}
+ #account-guide .guide-lesson h3{font-size:15px;line-height:1.45;margin-bottom:8px}
+ #account-guide .guide-lesson p{font-size:12px;line-height:1.75}
+ #account-guide .guide-step-pill{font-size:10px;gap:7px;padding:4px 5px 4px 11px;margin-bottom:13px}
+ #account-guide .guide-step-circle{width:23px;height:23px;font-size:10px}
+ #account-guide .video-slot{border-radius:14px;max-width:none}
+ #account-guide .guide-play-trigger{width:44px;height:44px}
+ #account-guide .guide-original-play{font-size:26px!important}
+ #account-guide .guide-notice>summary{padding:16px;font-size:12px}
+ #account-guide .guide-notice>p{padding:0 16px 16px}
+}
+@media(max-width:360px){#account-guide .guide-lesson{gap:11px;padding:14px}#account-guide .guide-lesson h3{font-size:14px}#account-guide .guide-lesson p{font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){#account-guide .guide-play-trigger{transition:none}#account-guide .play-tutorial:hover .guide-play-trigger{transform:none}}
+
+/* Plain video surfaces: remove the decorative square grid entirely. */
+#account-guide .video-slot::before{content:none;display:none;background-image:none}
+/* Keep the full broker notice visible instead of hiding it in a disclosure. */
+#account-guide .guide-notice-heading{display:flex;align-items:center;gap:10px;padding:17px 20px 10px;font-size:13px;font-weight:600;color:#edf0f7}
+#account-guide .guide-notice>p{display:block;padding:0 20px 20px;margin:0;font-size:12px;line-height:1.8}
+@media(max-width:900px){
+ #account-guide .guide-grid{max-width:500px;gap:18px}
+ #account-guide .guide-lesson{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start;gap:16px;padding:16px}
+ #account-guide .guide-lesson-header{padding-top:3px}
+ #account-guide .guide-lesson h3{font-size:16px;line-height:1.45;margin-bottom:8px}
+ #account-guide .guide-lesson p{font-size:12px;line-height:1.7}
+ #account-guide .video-slot{width:100%;max-width:150px;aspect-ratio:9/13.5;align-self:start;justify-self:end}
+ #account-guide .video-slot video{aspect-ratio:9/13.5}
+}
+@media(max-width:650px){
+ #account-guide .guide-lesson{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;padding:15px;border-radius:20px}
+ #account-guide .guide-step-pill{margin-bottom:14px}
+ #account-guide .guide-lesson h3{font-size:15px;line-height:1.5;margin-bottom:8px}
+ #account-guide .guide-lesson p{font-size:12px;line-height:1.75}
+ #account-guide .video-slot{max-width:140px;aspect-ratio:9/13.5;border-radius:14px}
+ #account-guide .video-slot video{aspect-ratio:9/13.5}
+ #account-guide .guide-notice-heading{padding:16px 16px 10px;font-size:12px}
+ #account-guide .guide-notice>p{padding:0 16px 16px;font-size:12px}
+}
+@media(max-width:360px){
+ #account-guide .guide-lesson{gap:11px;padding:13px}
+ #account-guide .guide-lesson h3{font-size:14px}
+ #account-guide .guide-lesson p{font-size:11.5px}
+}
+
+/* Shared white-to-blue coloring for main section and page titles. */
+:root{--tb-title-gradient:linear-gradient(105deg,#edf0f7 0%,#edf0f7 40%,var(--blue,#3781fc) 100%)}
+html[dir="rtl"]{--tb-title-gradient:linear-gradient(255deg,#edf0f7 0%,#edf0f7 40%,var(--blue,#3781fc) 100%)}
+.hero .content h1,.closing .closing-card h2,.account-card h1,#tb-faq-title,#account-guide .guide-title-accent{
+ background-image:var(--tb-title-gradient);background-color:#edf0f7;
+ -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+}
+
+/* Compact language controls; retain Cairo for the Arabic label. */
+html .header .controls>.language[lang],html .contact-language{
+ min-height:34px;min-width:0;padding:5px 12px!important;font-size:13px!important;line-height:1.6;
+}
+@media(max-width:650px){
+ html .header .controls>.language[lang],html .contact-language{min-height:34px;padding:5px 11px!important;font-size:12px!important}
+}
+
+/* One composed logo layer: image and opaque silhouette move together. */
+.page-background-scene{overflow:hidden;pointer-events:none;user-select:none}
+.page-background-scene>.page-brand-art{will-change:transform;backface-visibility:hidden;pointer-events:none;user-select:none}
+.page-background-scene>.page-brand-art::before{content:none;animation:none}
+.page-background-scene>.page-brand-art>.page-brand-float{
+ position:relative;width:100%;height:100%;transform-origin:center;backface-visibility:hidden;
+ animation:tb-logo-organic 10s cubic-bezier(.45,.05,.55,.95) infinite;
+}
+.page-background-scene .page-brand-float::before{
+ content:'';position:absolute;inset:0;background:#080e1b;pointer-events:none;
+ -webkit-mask:url('assets/trading-boost-metallic-clean.svg') center/contain no-repeat;
+ mask:url('assets/trading-boost-metallic-clean.svg') center/contain no-repeat;mask-mode:alpha;
+}
+.page-background-scene>.page-brand-art>.page-brand-float>img{
+ position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;
+ opacity:var(--scene-art-opacity,.28);animation:none!important;transform:none!important;filter:none;backface-visibility:hidden;
+}
+@keyframes tb-logo-organic{0%,100%{transform:translate3d(0,0,0) rotate(-.6deg)}50%{transform:translate3d(0,calc(-1 * var(--logo-idle-lift,10px)),0) rotate(.6deg)}}
+@media(prefers-reduced-motion:reduce){
+ .page-background-scene>.page-brand-art{will-change:auto}
+ .page-background-scene>.page-brand-art>.page-brand-float{animation:none;transform:none}
+}
+
+/* Compact mobile account introduction; use the established blue for its label. */
+.account-main>.account-card>.section-eyebrow{color:var(--blue,#3781fc)}
+@media(max-width:650px){
+ .account-main>.account-card{max-width:440px;width:calc(100% - 32px);padding:28px 20px;border-radius:26px}
+ .account-main>.account-card>.section-eyebrow{font-size:10px;line-height:1.6;letter-spacing:.07em;margin:0 0 18px}
+ .account-main>.account-card>h1{font-size:26px;line-height:1.25;margin:0 0 20px}
+ .account-main>.account-card>p{max-width:34ch;margin:0 auto 24px;font-size:14px;line-height:1.65}
+ #main.account-main>.account-card>.account-button{min-height:44px;width:auto;max-width:100%;padding:11px 22px;font-size:13px;line-height:1.5}
+ .account-main>.account-card>.signin-line{font-size:12px;line-height:1.6;margin-top:20px}
+ .account-main>.account-card>.return-home{display:inline-block;font-size:12px;line-height:1.6;margin-top:18px}
+ html[dir=rtl] .account-main>.account-card>.section-eyebrow{letter-spacing:0}
+ html[dir=rtl] .account-main>.account-card>h1{line-height:1.5}
+}
+
+/* Account CTA: fit the label rather than stretching across the card. */
+#main.account-main>.account-card>a.account-button.pill{
+ display:inline-flex;width:fit-content;min-width:0;max-width:100%;
+ padding-inline:26px;align-self:center;justify-self:center;flex:none;
+ margin-inline:auto;
+}
+@media(max-width:650px){
+ #main.account-main>.account-card>a.account-button.pill{width:fit-content;min-width:0;padding-inline:22px}
+}
+
+/* User-supplied filled social icons and outlined email icon. */
+.tb-footer .tb-footer-socials svg.tb-icon-filled{fill:#fafafa;stroke:none;stroke-width:0}
+.tb-footer .tb-footer-socials svg.tb-icon-outline{fill:none;stroke:#fafafa;stroke-width:1.5}
+.tb-footer .tb-footer-email:disabled{opacity:1;cursor:default}
