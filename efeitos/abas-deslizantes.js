@@ -37,6 +37,7 @@
     paineis.forEach((p, i) => { p.setAttribute("role", "tabpanel"); p.hidden = false; p.tabIndex = 0; if (!p.getAttribute("aria-labelledby")) { abas[i].id ||= "ef-ad-aba-" + Math.random().toString(36).slice(2, 8); p.setAttribute("aria-labelledby", abas[i].id); } });
     const linha = document.createElement("span"); linha.className = "ef-ad-linha"; linha.setAttribute("aria-hidden", "true"); lista.append(linha);
     let atual = abas.findIndex((a) => a.getAttribute("aria-selected") === "true"); if (atual < 0) atual = Math.min(abas.length - 1, +el.dataset.inicial || 0);
+    const vidroEstavel = el.id === "faq";
     let anims = [];
     const medirLinha = (i, dir) => {
       const a = abas[i], l = a.offsetLeft, r = lista.scrollWidth - (a.offsetLeft + a.offsetWidth);
@@ -54,7 +55,12 @@
       const velho = paineis[antigo], novoP = paineis[novo];
       paineis.forEach((p, i) => { p.classList.toggle("ef-ad-ativo", i === novo); if (i !== antigo) p.classList.remove("ef-ad-saindo"); });
       altura();
-      if (!calmo && velho.animate) {
+      if (!calmo && velho.animate && vidroEstavel) {
+        // Keep FAQ glass stable: fading its parent changes the backdrop root.
+        velho.classList.remove("ef-ad-saindo");
+        const entra = novoP.animate([{ transform: `translateX(${dir * 56}px)` }, { transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.85,.2,1)", fill: "backwards" });
+        anims = [entra];
+      } else if (!calmo && velho.animate) {
         velho.classList.add("ef-ad-saindo");
         const sai = velho.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: `translateX(${-dir * 56}px)` }], { duration: 300, easing: "cubic-bezier(.5,0,.8,.4)", fill: "forwards" });
         const entra = novoP.animate([{ opacity: 0, transform: `translateX(${dir * 56}px)` }, { opacity: 1, transform: "none" }], { duration: 520, delay: 80, easing: "cubic-bezier(.2,.85,.2,1)", fill: "backwards" });
