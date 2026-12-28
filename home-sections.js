@@ -192,8 +192,17 @@ const templates=[
       "adient(90deg,#263241,#acb6c5 50%,#536173);box-shadow:0 1px 1px rgba(0,0,0,.65)}\n.scene .time{font-variant-numeric:tabular-nums;letter-spacing:-.02em}\n.scene .status{top:12px;right:",
       "10px;color:#edf3ff;line-height:1}\n.scene .status svg{display:block;width:35px;height:10px;margin:0;overflow:visible}\n.scene .home{height:3px;background:rgba(239,244,252,.85);box-sh",
       "adow:0 0 1px rgba(0,0,0,.2)}\n/* The small Trading Boost logo stays completely still. */\n.scene .profile>.avatar,.scene .profile>.avatar img{animation:none!important;transition:none",
-      "!important;transform:none!important;filter:none!important}\n.scene .profile>.avatar{background:#0b1729;border-color:rgba(118,157,211,.24);box-shadow:none}\n",
-      "\n/* Realistic handset: metal frame, black bezel, glass reflection, contact shadow */\n.scene .device{padding:3px;border-radius:38px;background:linear-gradient(90deg,#dfe4ea 0,#7d848e 1.2%,#2b2f36 3%,#585f69 6%,#434952 94%,#2b2f36 97%,#8b929c 98.8%,#e6eaf0 100%);box-shadow:0 0 0 .5px #0b0d10,inset 0 1px 1px #ffffffb0,inset 0 -1px 1px #ffffff55,-18px 30px 45px #0008,0 8px 16px #0007}\n.scene .device::before{inset:2px;border:1px solid #05060799;box-shadow:none}\n.scene .glass{border:5px solid #010102;border-radius:35px;padding:34px 7px 12px;box-shadow:inset 0 0 0 1px #ffffff14,inset 0 0 14px #0006}\n.scene .glass::before{content:'';position:absolute;inset:0;z-index:7;pointer-events:none;background:linear-gradient(115deg,#ffffff17 0,#ffffff08 30%,transparent 30.3%)}\n.scene .glass::after{opacity:.35;animation-duration:7s}\n.scene .island{top:7px;width:58px;height:17px;background:#000;box-shadow:0 0 0 .5px #ffffff12}\n.scene .island::before{display:none}\n.scene .island::after{right:6px;top:5px;width:7px;height:7px}\n.scene .time{top:10px;left:16px}.scene .status{top:11px;right:13px}\n.scene .side{width:3px;left:-2.5px;background:linear-gradient(90deg,#2a2e35,#c3c9d2 45%,#4a505a);border-radius:2px 0 0 2px}\n.scene .device::after{content:'';position:absolute;right:-2.5px;top:27%;width:3px;height:15%;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#4a505a,#c3c9d2 55%,#2a2e35)}\n@media(max-width:650px){.scene .device{border-radius:32px}.scene .glass{border-width:4px;border-radius:29px;padding:30px 6px 10px}.scene .island{top:5px;width:48px;height:14px}.scene .island::after{top:4px;width:6px;height:6px}.scene .time{top:8px;left:12px}.scene .status{top:9px;right:8px}}\n"
+      "!important;transform:none!important;filter:none!important}\n.scene .profile>.avatar{background:#0b1729;border-color:rgba(118,157,211,.24);box-shadow:none}\n\n/* Realistic handset: met",
+      "al frame, black bezel, glass reflection, contact shadow */\n.scene .device{padding:3px;border-radius:38px;background:linear-gradient(90deg,#dfe4ea 0,#7d848e 1.2%,#2b2f36 3%,#585f69 ",
+      "6%,#434952 94%,#2b2f36 97%,#8b929c 98.8%,#e6eaf0 100%);box-shadow:0 0 0 .5px #0b0d10,inset 0 1px 1px #ffffffb0,inset 0 -1px 1px #ffffff55,-18px 30px 45px #0008,0 8px 16px #0007}\n.s",
+      "cene .device::before{inset:2px;border:1px solid #05060799;box-shadow:none}\n.scene .glass{border:5px solid #010102;border-radius:35px;padding:34px 7px 12px;box-shadow:inset 0 0 0 1p",
+      "x #ffffff14,inset 0 0 14px #0006}\n.scene .glass::before{content:'';position:absolute;inset:0;z-index:7;pointer-events:none;background:linear-gradient(115deg,#ffffff17 0,#ffffff08 3",
+      "0%,transparent 30.3%)}\n.scene .glass::after{opacity:.35;animation-duration:7s}\n.scene .island{top:7px;width:58px;height:17px;background:#000;box-shadow:0 0 0 .5px #ffffff12}\n.scene",
+      " .island::before{display:none}\n.scene .island::after{right:6px;top:5px;width:7px;height:7px}\n.scene .time{top:10px;left:16px}.scene .status{top:11px;right:13px}\n.scene .side{width:",
+      "3px;left:-2.5px;background:linear-gradient(90deg,#2a2e35,#c3c9d2 45%,#4a505a);border-radius:2px 0 0 2px}\n.scene .device::after{content:'';position:absolute;right:-2.5px;top:27%;wid",
+      "th:3px;height:15%;border-radius:0 2px 2px 0;background:linear-gradient(90deg,#4a505a,#c3c9d2 55%,#2a2e35)}\n@media(max-width:650px){.scene .device{border-radius:32px}.scene .glass{b",
+      "order-width:4px;border-radius:29px;padding:30px 6px 10px}.scene .island{top:5px;width:48px;height:14px}.scene .island::after{top:4px;width:6px;height:6px}.scene .time{top:8px;left:",
+      "12px}.scene .status{top:9px;right:8px}}\n"
     ].join('')
   },
   {
@@ -280,7 +289,10 @@ const templates=[
       "75),0 5px 16px rgba(0,0,0,.08);cursor:pointer;\n}\n#dashboard #openReport:hover{background:var(--tb-secondary-glass-hover,rgba(47,73,108,.68));border-color:rgba(210,227,255,.27);colo",
       "r:#fff}\n#dashboard #openReport .tb-performance-icon{width:14px;height:14px;flex-basis:14px;margin:0}\n#dashboard .warn{color:#a7c9ff}\n@media(max-width:650px){#dashboard #openReport{",
       "min-height:34px;padding:7px 12px;font-size:11px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}\n\n/* Performance cards: understated static borders, no illuminated ou",
-      "tline. */\n#dashboard>.panel{border:1px solid rgba(168,195,229,.2)!important;box-shadow:none}\n#dashboard>.panel::before{content:none;display:none;animation:none;background:none}\n"
+      "tline. */\n#dashboard>.panel{border:1px solid rgba(168,195,229,.2)!important;box-shadow:none}\n#dashboard>.panel::before{content:none;display:none;animation:none;background:none}\n\n/*",
+      " Simple viewport entrance: subtle fade and upward movement. */\n.tb-section-arrive{opacity:0;transform:translate3d(0,12px,0);transition:opacity .6s ease-out,transform .7s cubic-bezi",
+      "er(.22,1,.36,1);transition-delay:var(--tb-section-arrive-delay,0ms)}\n.tb-section-arrive.is-entered{opacity:1;transform:translate3d(0,0,0)}\n@media(prefers-reduced-motion:reduce){.tb",
+      "-section-arrive{opacity:1;transform:none;transition:none}}\n"
     ].join('')
   },
   {
@@ -348,7 +360,9 @@ const templates=[
       "34ch}}\n \n@keyframes reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}\n:host(.tb-offscreen) *,:host(.tb-offscreen) *::before,:host(.tb-offscree",
       "n) *::after{animation-play-state:paused!important}\n\n:host{font-family:var(--tb-font-en,Plus Jakarta Sans,sans-serif)}:host([lang=ar]){font-family:var(--tb-font-ar,Cairo,sans-serif)",
       "}\n/* Show more responds immediately without the initial stagger delay. */\n#desktop.expanded .row.extra,#phone.expanded .row.extra{animation:none}\n#desktop .bottom,#phone .bottom{ju",
-      "stify-content:flex-end}\n"
+      "stify-content:flex-end}\n\n/* Simple viewport entrance: subtle fade and upward movement. */\n.tb-section-arrive{opacity:0;transform:translate3d(0,12px,0);transition:opacity .6s ease-o",
+      "ut,transform .7s cubic-bezier(.22,1,.36,1);transition-delay:var(--tb-section-arrive-delay,0ms)}\n.tb-section-arrive.is-entered{opacity:1;transform:translate3d(0,0,0)}\n@media(prefers",
+      "-reduced-motion:reduce){.tb-section-arrive{opacity:1;transform:none;transition:none}}\n"
     ].join('')
   }
 ];
@@ -378,9 +392,9 @@ function group(x,y,o=1){s+='<g transform="translate('+x+' '+y+')" opacity="'+o+'
 s+='<defs><linearGradient id="panel" x1="0" y1="0" x2="0.76" y2="1"><stop stop-color="#1d293a"/><stop offset=".63" stop-color="#162131"/><stop offset="1" stop-color="#0f1827"/></linearGradient><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#141f2e"/><stop offset="1" stop-color="#0d1423"/></linearGradient></defs>';
 // The website background remains visible through the glass panels.
 let path=sell?[-4,-1,4,8,5,12,18,15,22.8,30,27,35,43,39,48.2]:[-5,-2,5,9,2,13,11,18,22.8,20,29,36,32,41,48.2];
-const sec=time%8,open=(1-Math.cos(Math.PI*cl((sec-.56)/1.26)))/2,leave=e((sec-7.60)/.4),arrive=e(sec/.43),chart=e((sec-1.62)/.58);
+const sec=time%8,open=(1-Math.cos(Math.PI*cl((sec-.12)/1.1)))/2,leave=e((sec-7.60)/.4),arrive=e(sec/.3),chart=e((sec-.45)/.65);
 const phase=sec*Math.PI/2,cardFloat=m?0:5*Math.sin(phase),chartFloat=m?0:5*Math.sin(phase-1.15);
-let pos=1+13*cl((sec-2.24)/4.65),j=Math.min(13,Math.floor(pos)),u=pos-j;
+let pos=1+13*cl((sec-1.4)/5.4),j=Math.min(13,Math.floor(pos)),u=pos-j;
 function price(n,v){
 let a=path[n],b=path[n+1],d=Math.sign(b-a),w=[a,a-d*1.45,a+.71*(b-a),a+.52*(b-a),b],k=Math.min(3,Math.floor(v*4));
 return w[k]+(w[k+1]-w[k])*e(v*4-k)}
@@ -429,15 +443,15 @@ box(chip,yy-13,77,26,13,accent,'none',.14);
 dot(chip+14,yy,m?6:4+6*(sec%1),accent,m?.2:.35*(1-sec%1));dot(chip+14,yy,3.4,accent);
 txt(chip+46,yy+5,sell?'SELL':'BUY',15,accent,700,'middle');
 s+='</g>';
-const reveal=(d)=>{let a=e((sec-d)/.35);group(0,(1-a)*6,a)};
+const reveal=(d)=>{let a=e((sec-d)/.28);group(0,(1-a)*6,a)};
 let labels=['Entry','Stop Loss','Target 1','Target 2'];
 [0,-10,22.8,48.2].forEach((v,i)=>{
 let yy=(m?99:165)+i*(m?28:42),hit=(i===2&&hit1)||(i===3&&hit2);
-reveal(1.17+i*.068);txt(p,yy,labels[i],m?16:22,ink);txt(r,yy,pr(v),m?17:22,hit?green:ink,700,'end');s+='</g>'});
+reveal(.65+i*.06);txt(p,yy,labels[i],m?16:22,ink);txt(r,yy,pr(v),m?17:22,hit?green:ink,700,'end');s+='</g>'});
 const total=Math.round(((hit1?22.8:0)+(hit2?48.2:0))*10),ty=m?220:355;
-reveal(1.51);line(p,ty-(m?26:38),r,ty-(m?26:38),"#334961");
+reveal(.95);line(p,ty-(m?26:38),r,ty-(m?26:38),"#334961");
 txt(p,ty,"Total Pips:",m?16:21,ink,600);txt(r,ty,(total?"+":"")+total,m?18:23,total?green:soft,700,"end");
-s+='</g>';reveal(1.64);let by=m?231:379;
+s+='</g>';reveal(1.05);let by=m?231:379;
 box(p,by,w-2*p,m?67:92,10,'none','#293b55');
 txt(p+15,by+(m?24:37),'Market Structure',m?14:19);
 txt(p+15,by+(m?49:68),sell?'Bearish Scenario':'Bullish Scenario',m?16:20,ink,700);
@@ -446,13 +460,19 @@ return s+'</g></g></g></svg>'}
 
 
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let paused=reduced.matches,clock=paused?7:0,last=performance.now(),visible=!('IntersectionObserver'in window),userPaused=false;
+let paused=reduced.matches,clock=paused?7:0,last=performance.now(),visible=!('IntersectionObserver'in window),userPaused=false,entranceStarted=!('IntersectionObserver'in window);
 let lastSvg='';const paint=()=>{const svg=draw(clock,matchMedia('(max-width:650px)').matches);if(svg!==lastSvg)art.innerHTML=lastSvg=svg;root.setAttribute('aria-pressed',String(paused));root.setAttribute('aria-label',arabic?'إيقاف أو استئناف المحاكاة التوضيحية':'Pause or resume illustrative simulation');root.removeAttribute('title')};
-function run(now){const phone=matchMedia('(max-width:650px)').matches;if(!paused&&visible&&(phone||!window.TB_SCROLL_ACTIVE)){if(now-last>=(phone?31:24)){clock=(clock+Math.min(now-last,100)/1000)%16;last=now;paint()}}else last=now;requestAnimationFrame(run)}
+function run(now){const phone=matchMedia('(max-width:650px)').matches;if(!paused&&visible&&entranceStarted&&!document.hidden){if(now-last>=(phone?31:24)){clock=(clock+Math.min(now-last,100)/1000)%16;last=now;paint()}}else last=now;requestAnimationFrame(run)}
 root.onclick=()=>{if(reduced.matches)return;userPaused=!userPaused;paused=userPaused;last=performance.now();paint()};
 root.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();root.click()}};
-if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);last=performance.now()},{threshold:.05}).observe(root);
-reduced.addEventListener('change',event=>{paused=event.matches||userPaused;if(event.matches)clock=7;last=performance.now();paint()});
+if('IntersectionObserver'in window)new IntersectionObserver(entries=>{
+ const entry=entries[entries.length-1];if(!entry)return;
+ if(reduced.matches){visible=entry.isIntersecting;last=performance.now();return;}
+ if(!entry.isIntersecting){visible=false;entranceStarted=false;clock=0;last=performance.now();paint();return;}
+ if(!entranceStarted&&entry.intersectionRatio>=.35){entranceStarted=true;clock=0;last=performance.now();paint();}
+ visible=entranceStarted;last=performance.now();
+},{threshold:[0,.2,.35,.5],rootMargin:'0px 0px -10% 0px'}).observe(root);
+reduced.addEventListener('change',event=>{paused=event.matches||userPaused;if(event.matches){clock=7;}else if(visible){entranceStarted=true;clock=0;}last=performance.now();paint()});
 addEventListener('resize',paint,{passive:true});paint();requestAnimationFrame(run);
 })();
 
@@ -501,6 +521,18 @@ function stop(){paused=true;elapsed=0;progress.style.transform='scaleX(0)'}funct
 
 const photos=["assets/reports/signal-report-1.webp", "assets/reports/signal-report-2.webp", "assets/reports/signal-report-3.webp", "assets/reports/signal-report-4.webp", "assets/reports/signal-report-5.webp", "assets/reports/signal-report-6.webp", "assets/reports/signal-report-7.webp"];
 document.getElementById("openReport").onclick=()=>{window.open(photos[data[active].sourceIndex],"_blank","noopener")};
+
+// A one-time entrance when this content scrolls into view.
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches||!('IntersectionObserver' in window))return;
+ const targets=[...document.querySelectorAll('.tb-section-intro,#dashboard>.panel')];
+ const reveal=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('is-entered');reveal.unobserve(entry.target);}
+ },{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+ targets.forEach((node,i)=>{node.style.setProperty('--tb-section-arrive-delay',Math.min(i,2)*80+'ms');node.classList.add('tb-section-arrive');reveal.observe(node);});
+ reduced.addEventListener('change',event=>{if(event.matches){reveal.disconnect();targets.forEach(node=>node.classList.add('is-entered'));}});
+})();
 },
 function(sectionDocument, listen, timeout, clearTimer, animationFrame, cancelFrame, observe, media){
 const document=sectionDocument,addEventListener=listen,setTimeout=timeout,clearTimeout=clearTimer,requestAnimationFrame=animationFrame,cancelAnimationFrame=cancelFrame,IntersectionObserver=observe,matchMedia=media;
@@ -546,7 +578,7 @@ if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isI
    card.classList.remove('tb-feedback-pending');
    card.classList.add('tb-feedback-entering');
   }
- },{threshold:.01,rootMargin:'0px 0px 64px 0px'});
+ },{threshold:.1,rootMargin:'0px 0px -5% 0px'});
  cards.forEach(card=>{
   card.style.setProperty('--tb-feedback-delay',Number(card.dataset.i)*100+'ms');
   card.classList.add('tb-feedback-pending');card.inert=true;
@@ -559,6 +591,18 @@ if('IntersectionObserver'in window)new IntersectionObserver(e=>{visible=e[0].isI
  });
 })();
 
+
+// A one-time entrance when this content scrolls into view.
+(() => {
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ if(reduced.matches||!('IntersectionObserver' in window))return;
+ const targets=[...document.querySelectorAll('.tb-section-intro')];
+ const reveal=new IntersectionObserver(entries=>{
+  for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('is-entered');reveal.unobserve(entry.target);}
+ },{threshold:.1,rootMargin:'0px 0px -5% 0px'});
+ targets.forEach((node,i)=>{node.style.setProperty('--tb-section-arrive-delay',Math.min(i,2)*80+'ms');node.classList.add('tb-section-arrive');reveal.observe(node);});
+ reduced.addEventListener('change',event=>{if(event.matches){reveal.disconnect();targets.forEach(node=>node.classList.add('is-entered'));}});
+})();
 }];
 class TradingBoostSection extends HTMLElement{
  connectedCallback(){
