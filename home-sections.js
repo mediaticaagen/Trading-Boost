@@ -24,7 +24,8 @@ const glassStyles=[
       "font-family:var(--tb-font-en,Plus Jakarta Sans,sans-serif)}:host([lang=ar]){font-family:var(--tb-font-ar,Cairo,sans-serif)}\n\n/* Match the account guide's white-to-blue heading trea",
       "tment. */\n:host header.tb-section-intro .tb-section-title{\n background-image:var(--tb-title-gradient,linear-gradient(105deg,#edf0f7 0%,#edf0f7 40%,var(--blue,#3781fc) 100%));backgr",
       "ound-color:#edf0f7;\n -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;\n}\n:host header.tb-section-intro .tb-section-title span",
-      "{background:none;color:inherit;-webkit-text-fill-color:inherit}\n\n"
+      "{background:none;color:inherit;-webkit-text-fill-color:inherit}\n\n",
+      "\n@media(max-width:650px){\n :host{opacity:1!important;translate:none!important;transition:none!important}\n .tb-section-main *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}\n header,.tb-section-title span,.active h2{animation:none!important;filter:none!important}\n .tb-signal-demo .tb-demo-surface{box-shadow:none!important}\n}\n@media(max-width:650px) and (prefers-reduced-motion:no-preference){\n .tb-signal-demo{animation:tb-demo-float 5s ease-in-out infinite;will-change:transform}\n}\n@keyframes tb-demo-float{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-6px,0)}}\n"
     ].join('');
 const templates=[
   {
@@ -378,7 +379,7 @@ s+='<defs><linearGradient id="panel" x1="0" y1="0" x2="0.76" y2="1"><stop stop-c
 // The website background remains visible through the glass panels.
 let path=sell?[-4,-1,4,8,5,12,18,15,22.8,30,27,35,43,39,48.2]:[-5,-2,5,9,2,13,11,18,22.8,20,29,36,32,41,48.2];
 const sec=time%8,open=(1-Math.cos(Math.PI*cl((sec-.56)/1.26)))/2,leave=e((sec-7.60)/.4),arrive=e(sec/.43),chart=e((sec-1.62)/.58);
-const phase=sec*Math.PI/2,cardFloat=(m?3:5)*Math.sin(phase),chartFloat=(m?3:5)*Math.sin(phase-(m?.55:1.15));
+const phase=sec*Math.PI/2,cardFloat=m?0:5*Math.sin(phase),chartFloat=m?0:5*Math.sin(phase-1.15);
 let pos=1+13*cl((sec-2.24)/4.65),j=Math.min(13,Math.floor(pos)),u=pos-j;
 function price(n,v){
 let a=path[n],b=path[n+1],d=Math.sign(b-a),w=[a,a-d*1.45,a+.71*(b-a),a+.52*(b-a),b],k=Math.min(3,Math.floor(v*4));
@@ -403,7 +404,7 @@ let x=left+step*(n+.5),v=n===j?u:1,a=path[n],b=price(n,v),c=dir*(b-a)>=0?green:r
 for(let q=1;q<=3;q++)if(v>=q/4)all.push(price(n,q/4));
 line(x,y(Math.min(...all)),x,y(Math.max(...all)),c,m?2:3);
 box(x-step*.275,Math.min(y(a),y(b)),step*.55,Math.max(2,Math.abs(y(a)-y(b))),1.8,c);
-if(n===j){line(left,cy,right-pw,cy,"#e1f2ff",1.3,.93,"5 4");box(right-pw,cy-ph/2,pw,ph,5,c);txt(right-pw/2,cy+(m?4:5),pr(b),m?13:16,"#060e1a",750,"middle");dot(x,y(b),5+5*(t*1.4%1),c,.23);dot(x,y(b),3.2,'#e1f7ff')}}
+if(n===j){line(left,cy,right-pw,cy,"#e1f2ff",1.3,.93,"5 4");box(right-pw,cy-ph/2,pw,ph,5,c);txt(right-pw/2,cy+(m?4:5),pr(b),m?13:16,"#060e1a",750,"middle");dot(x,y(b),m?7:5+5*(t*1.4%1),c,.23);dot(x,y(b),3.2,'#e1f7ff')}}
 if(hit1)txt(left+10,m?30:43,(hit2?'TP2':'TP1')+' HIT  ·  '+pr(hit2?48.2:22.8),m?14:17,green,650);
 s+='</g>';
 let w=m?366:390,h=m?342:544,p=m?20:26,r=w-p;
@@ -425,7 +426,7 @@ txt(nw-15,cy2-(m?7:10),'now',m?11:12,'#adc2dc',450,'end');
 txt(xx,cy2+(m?19:24),'XAUUSD',m?21:25,ink,700);
 let chip=xx+(m?105:125),yy=cy2+(m?11:15);
 box(chip,yy-13,77,26,13,accent,'none',.14);
-dot(chip+14,yy,4+6*(sec%1),accent,.35*(1-sec%1));dot(chip+14,yy,3.4,accent);
+dot(chip+14,yy,m?6:4+6*(sec%1),accent,m?.2:.35*(1-sec%1));dot(chip+14,yy,3.4,accent);
 txt(chip+46,yy+5,sell?'SELL':'BUY',15,accent,700,'middle');
 s+='</g>';
 const reveal=(d)=>{let a=e((sec-d)/.35);group(0,(1-a)*6,a)};
@@ -446,8 +447,8 @@ return s+'</g></g></g></svg>'}
 
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let paused=reduced.matches,clock=paused?7:0,last=performance.now(),visible=!('IntersectionObserver'in window),userPaused=false;
-const paint=()=>{art.innerHTML=draw(clock,matchMedia('(max-width:650px)').matches);root.setAttribute('aria-pressed',String(paused));root.setAttribute('aria-label',arabic?'إيقاف أو استئناف المحاكاة التوضيحية':'Pause or resume illustrative simulation');root.removeAttribute('title')};
-function run(now){if(!paused&&visible&&!window.TB_SCROLL_ACTIVE){if(now-last>=24){clock=(clock+Math.min(now-last,100)/1000)%16;last=now;paint()}}else last=now;requestAnimationFrame(run)}
+let lastSvg='';const paint=()=>{const svg=draw(clock,matchMedia('(max-width:650px)').matches);if(svg!==lastSvg)art.innerHTML=lastSvg=svg;root.setAttribute('aria-pressed',String(paused));root.setAttribute('aria-label',arabic?'إيقاف أو استئناف المحاكاة التوضيحية':'Pause or resume illustrative simulation');root.removeAttribute('title')};
+function run(now){const phone=matchMedia('(max-width:650px)').matches;if(!paused&&visible&&(phone||!window.TB_SCROLL_ACTIVE)){if(now-last>=(phone?31:24)){clock=(clock+Math.min(now-last,100)/1000)%16;last=now;paint()}}else last=now;requestAnimationFrame(run)}
 root.onclick=()=>{if(reduced.matches)return;userPaused=!userPaused;paused=userPaused;last=performance.now();paint()};
 root.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();root.click()}};
 if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries.some(entry=>entry.isIntersecting);last=performance.now()},{threshold:.05}).observe(root);
