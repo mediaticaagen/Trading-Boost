@@ -1307,3 +1307,7 @@ body::after{opacity:calc(var(--tb-corner-glow-opacity,1) * .55)}
 /* Deeper blue at the end of every main title gradient. */
 :root{--tb-title-gradient:linear-gradient(105deg,#edf0f7 0%,#edf0f7 40%,#1649ad 100%)}
 html[dir="rtl"]{--tb-title-gradient:linear-gradient(255deg,#edf0f7 0%,#edf0f7 40%,#1649ad 100%)}
+
+/* Give gradient headline descenders room inside the painted text area. */
+.hero .content h1{padding-bottom:.16em;overflow:visible}
+html[dir=ltr] .hero .content h1{line-height:1.18}
