@@ -29,3 +29,9 @@ Object.assign(window.TB_COPY.ar.contactPage,{whatsappBadge:'متصل • الر�
 /* Contact form application button label. */
 window.TB_COPY.en.contactPage.send='Submit Application';
 window.TB_COPY.ar.contactPage.send='إرسال الطلب';
+
+/* Consistent application submit labels. */
+window.TB_COPY.en.send='Submit Application';
+window.TB_COPY.ar.send='إرسال الطلب';
+window.TB_COPY.en.contactPage.send='Submit Application';
+window.TB_COPY.ar.contactPage.send='إرسال الطلب';

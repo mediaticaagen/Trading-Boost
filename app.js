@@ -34,7 +34,11 @@ function slideNavLine(){
  navLineRect=rect?.width?{left:rect.left,width:rect.width}:null;
  if(!from||!navLineRect||(from.left===rect.left&&from.width===rect.width))return;
  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- link.animate([{transform:`translateX(${from.left-rect.left}px) scaleX(${from.width/rect.width})`},{transform:'none'}],{duration:450,easing:'cubic-bezier(.22,1,.36,1)',pseudoElement:'::after'});
+ // Match the FAQ underline: the leading edge moves first, the trailing edge follows 70ms later.
+ const rightward=rect.left>from.left;
+ const options={duration:450,easing:'cubic-bezier(.3,.9,.3,1)',pseudoElement:'::after',fill:'backwards'};
+ link.animate([{left:(from.left-rect.left)+'px'},{left:'0px'}],{...options,delay:rightward?70:0});
+ link.animate([{right:(rect.right-from.left-from.width)+'px'},{right:'0px'}],{...options,delay:rightward?0:70});
 }
 function initNavigationHighlight(){
  navigationObserver?.disconnect();const page=currentNavigationPage();paintNavigation(page);
@@ -272,6 +276,17 @@ function syncBackdrop(){
  const end=Math.max(1,document.documentElement.scrollHeight-innerHeight);
  const progress=reduce?0:Math.max(0,Math.min(1,window.scrollY/end));
  backdropTarget=backdropAt(progress,innerWidth<=650);
+ // A brief leftward arc, added to the original continuously moving path.
+ const phoneSection=document.querySelector('tb-home-section[section="2"]');
+ if(phoneSection&&!reduce){
+  const phone=phoneSection.shadowRoot?.querySelector('.scene');
+  const box=(phone||phoneSection).getBoundingClientRect();
+  const distance=(box.top+box.height*.5-innerHeight*.5)/Math.max(1,innerHeight*.7);
+  if(Math.abs(distance)<1){
+   const arc=(1+Math.cos(distance*Math.PI))*.5;
+   backdropTarget.x-=backdropLogoWidth()*.23*arc;
+  }
+ }
  // As the footer enters view, bring the entire scene into its background.
  const arrival=footerBox?Math.max(0,Math.min(1,(innerHeight-footerBox.top)/Math.max(1,Math.min(footerBox.height,innerHeight)))):0;
  const dock=arrival*arrival*(3-2*arrival);

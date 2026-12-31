@@ -118,7 +118,7 @@ window.TB_TRANSLATE_HOME_SECTION = root => {
     'Market Analysis':'تحليل السوق', 'Trading Guidance':'توجيه التداول',
     'Community Support':'دعم المجتمع', 'Trading Journey':'رحلة التداول', 'Market Insights':'رؤى السوق',
     'Member Experience':'تجربة الأعضاء', 'Learning Journey':'رحلة التعلّم', 'Trading Community':'مجتمع التداول',
-    'Community Member':'عضو في المجتمع',
+    'Community Member':'عضو في المجتمع','Trade update shared with the community':'تحديث صفقة تمت مشاركته مع المجتمع','Trade history shared by the client':'سجل صفقات شاركه العميل',
     'The market analysis is clear and easy to follow.':'تحليل السوق واضح وسهل المتابعة.',
     'Thank you for your feedback!':'شكراً لملاحظاتك!',
     'I appreciate the structured explanations.':'أقدّر الشروحات المنظمة.', 'Glad to have you with us!':'يسعدنا وجودك معنا!',

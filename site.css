@@ -1940,3 +1940,41 @@ html[dir=rtl] .contact-page-send-arrow{transform:scaleX(-1)}
 /* Contact submit: centered label without the arrow. */
 #main.contact-page .contact-page-submit .contact-page-send-arrow{display:none}
 #main.contact-page .contact-page-submit{justify-content:center;gap:0;text-align:center}
+
+/* Mobile active underline follows the label width and the FAQ tab blue. */
+@media(max-width:900px){
+ #app #header .mobile-panel [data-nav-page]{width:fit-content;max-width:100%;justify-self:start}
+ #app #header .mobile-panel [data-nav-page][aria-current=page]::after{inset-inline:0;width:auto;bottom:3px;height:2px;background:#3781fc;box-shadow:none}
+}
+
+/* Desktop keeps its existing sliding underline; phone stays flat. */
+@media(min-width:901px){
+ #app #header .desktop-links [data-nav-page][aria-current=page]::after{
+  background:#3781fc;box-shadow:0 0 6px #3781fc,0 0 14px rgba(55,129,252,.85),0 0 24px rgba(55,129,252,.5);
+ }
+}
+@media(max-width:900px){
+ #app #header .mobile-panel [data-nav-page][aria-current=page]::after{background:#3781fc;box-shadow:none}
+}
+/* Scrolled navbar: shared glass with a subtle outline and no glow. */
+#app #header.is-scrolled{
+ background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(10,22,42,.58);
+ border-color:rgba(130,175,255,.24);
+ -webkit-backdrop-filter:blur(22px) saturate(120%);
+ backdrop-filter:blur(22px) saturate(120%);
+ box-shadow:0 12px 32px rgba(0,0,0,.18);
+}
+
+/* Back to home matches the secondary glass buttons. */
+#app .return-home{
+ display:flex;align-items:center;justify-content:center;gap:8px;
+ width:fit-content;max-width:100%;min-height:42px;margin:24px auto 0;
+ padding:10px 22px;border:1px solid rgba(130,175,255,.24);border-radius:999px;
+ background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.015)),rgba(10,22,42,.58);
+ color:#dce7f8;font-size:13px;font-weight:500;line-height:1.5;text-decoration:none;
+ -webkit-backdrop-filter:blur(22px) saturate(120%);backdrop-filter:blur(22px) saturate(120%);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.09);
+ transition:background .2s,border-color .2s;
+}
+#app .return-home:hover{background-color:rgba(28,48,78,.65);border-color:rgba(130,175,255,.42)}
+#app .return-home:focus-visible{outline:2px solid #87b7ff;outline-offset:4px}
