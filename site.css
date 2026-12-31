@@ -1913,6 +1913,7 @@ html[dir=rtl] .contact-page-send-arrow{transform:scaleX(-1)}
  content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;
  background:linear-gradient(135deg,rgba(113,175,255,.95) 0%,rgba(74,139,255,.65) 13%,transparent 32%,transparent 68%,rgba(74,139,255,.65) 87%,rgba(113,175,255,.95) 100%);
  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
  -webkit-mask-composite:xor;mask-composite:exclude;
  filter:drop-shadow(0 0 4px rgba(70,139,255,.55));pointer-events:none;
 }
